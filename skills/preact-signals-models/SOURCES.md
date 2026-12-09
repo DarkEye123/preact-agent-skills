@@ -12,7 +12,10 @@ This skill adjusts one base skill for `@preact/signals` 2.11.4.
 
 ## Changes
 
-- New name: `preact-signals-models`. The description covers models only. `Show`, `For`, `useLiveSignal` and `useSignalRef` are in `preact-signals-preact-integration`, which already had them.
+- New name: `preact-signals-models`. The description covers models only. `Show`, `For`, `useLiveSignal` and `useSignalRef` are in `preact-signals-preact-integration`. That skill had `Show`, `For` and `useLiveSignal`. Its `useSignalRef` section was added in this repository.
+- Changed the `useLiveSignal` sentence: wrap a plain input value (`useLiveSignal(props.value)`) and pass that signal to the model. The base passed a signal to the hook.
+- Added the `@preact/signals-core` 1.14.4 caveat (#945): an `effect()` created inside `untracked()` or an `action()` callback (also a model method) does not belong to the model.
+- Fixed the utilities links. `packages/preact/utils/README.md` and `packages/react/utils/README.md` do not exist. Added the changelog link.
 - Removed the section "Utility Components" and the `For` item of "Common Mistakes". Added a pointer to `preact-signals-preact-integration`.
 - Fixed a bug in the examples: `onClick={model.increment}` with `increment() { this.count.value++ }`. The action wrapper does not bind `this`, so `this` was not the model. The example now uses the closure variable and `onClick={() => model.increment()}`, as the signals docs do.
 - Added the `useModel` import.

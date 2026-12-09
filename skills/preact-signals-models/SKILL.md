@@ -62,7 +62,7 @@ function Counter() {
 }
 ```
 
-`useModel()` ignores factory changes after the initial render. If constructor inputs can change and the model must react to them, pass a signal such as `useLiveSignal(inputSignal)` into the model and observe it inside the model.
+`useModel()` ignores factory changes after the initial render. If constructor inputs can change and the model must react to them, wrap the input in a signal with `useLiveSignal(props.value)`, pass that signal to the model, and read it inside the model.
 
 ## State Shape
 
@@ -121,7 +121,7 @@ const CounterModel = createModel<Counter>(() => {
 });
 ```
 
-To call `model[Symbol.dispose]()` yourself, add `"ESNext.Disposable"` (or `"ESNext"`) to `lib` in `tsconfig.json`. Effects that a model creates are disposed with the model.
+To call `model[Symbol.dispose]()` yourself, add `"ESNext.Disposable"` (or `"ESNext"`) to `lib` in `tsconfig.json`. Effects that a model factory creates are disposed with the model. Since `@preact/signals-core` 1.14.4, an `effect()` that you create inside `untracked()` or inside an `action()` callback (also a model method) does not belong to the model. Dispose it with the function that `effect()` returns.
 
 ## Common Mistakes
 
@@ -135,5 +135,5 @@ To call `model[Symbol.dispose]()` yourself, add `"ESNext.Disposable"` (or `"ESNe
 ## References
 
 - Models: https://preactjs.com/guide/v11/signals.md ("Models", "createModel", "useModel")
-- Preact utilities: https://github.com/preactjs/signals/blob/main/packages/preact/utils/README.md
-- React utilities: https://github.com/preactjs/signals/blob/main/packages/react/utils/README.md
+- Preact utilities: https://github.com/preactjs/signals/blob/main/packages/preact/README.md#utility-components-and-hooks
+- Model effect ownership: https://github.com/preactjs/signals/blob/main/packages/core/CHANGELOG.md (1.14.4, #945)

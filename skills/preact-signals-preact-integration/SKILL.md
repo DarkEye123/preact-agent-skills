@@ -1,6 +1,6 @@
 ---
 name: preact-signals-preact-integration
-description: Use when working with @preact/signals in Preact components, including useSignal, useComputed, useSignalEffect, direct JSX signal rendering, DOM attribute optimization, Show, For, useLiveSignal, and rerender behavior.
+description: Use when working with @preact/signals in Preact components, including useSignal, useComputed, useSignalEffect, direct JSX signal rendering, DOM attribute optimization, Show, For, useLiveSignal, useSignalRef, and rerender behavior.
 ---
 
 # Preact Signals Preact Integration
@@ -12,6 +12,7 @@ description: Use when working with @preact/signals in Preact components, includi
 - [Rendering Choices](#rendering-choices)
 - [Show And For](#show-and-for)
 - [useLiveSignal](#uselivesignal)
+- [useSignalRef](#usesignalref)
 - [Common Mistakes](#common-mistakes)
 - [References](#references)
 
@@ -19,7 +20,7 @@ description: Use when working with @preact/signals in Preact components, includi
 
 In Preact, reading `signal.value` during component render subscribes the component. Passing a signal object directly as JSX text or a supported DOM attribute can skip component rerenders and update the DOM directly.
 
-Use `@preact/signals` 2.11.4 or later with Preact 11.1.0 or later. Older versions do not recognize Preact 11 VNodes.
+Preact 11.1.0 or later needs `@preact/signals` 2.11.4 or later. The version rules are in the [preact-11-upgrade](../preact-11-upgrade/SKILL.md) skill.
 
 ## Component State
 
@@ -42,7 +43,7 @@ function Counter() {
 
 Calling `signal()` in a component body creates a new signal on every render — use `useSignal()` so the signal persists across renders.
 
-`useSignalEffect` runs its callback in a `useEffect`. In Preact 11, its cleanup on unmount runs after the paint, not during the unmount. In a test, flush the effects before you assert the result of the cleanup.
+`useSignalEffect` runs its callback in a `useEffect`, so its cleanup follows the Preact 11 `useEffect` cleanup timing (see [preact-11-upgrade](../preact-11-upgrade/SKILL.md), "Effects and hooks").
 
 ## Rendering Choices
 
@@ -76,21 +77,26 @@ Do not apply the React adapter limitation to Preact; React does not support sign
 
 ## Show And For
 
-`Show` and `For` optimize around signals. They should not be used to smuggle non-signal parent values into cached children.
+`Show` and `For` come from `@preact/signals/utils`. They optimize around signals. They should not be used to smuggle non-signal parent values into cached children.
 
 ```tsx
+import { signal, type Signal } from "@preact/signals";
+import { For } from "@preact/signals/utils";
+
+type Item = { id: string; createdAt: string };
+
 const showDetails = signal(false);
 const items = signal<Item[]>([]);
 
 function App() {
   return (
     <For each={items}>
-      {item => <Item item={item} showDetails={showDetails} />}
+      {item => <ItemRow item={item} showDetails={showDetails} />}
     </For>
   );
 }
 
-function Item({ item, showDetails }: { item: Item; showDetails: Signal<boolean> }) {
+function ItemRow({ item, showDetails }: { item: Item; showDetails: Signal<boolean> }) {
   return <li>{item.id}{showDetails.value && ` - ${item.createdAt}`}</li>;
 }
 ```
@@ -101,19 +107,46 @@ If existing `For` children do not react to parent values, pass signals down or l
 
 ## useLiveSignal
 
-Use `useLiveSignal` when a component receives a signal reference that may itself change, or when a one-time model constructor needs a live reactive input:
+`useLiveSignal(value)` wraps a plain value, for example a prop, in a stable signal. On each render it writes the new value into the signal when the value changed. Use it to give a live input to code that runs one time, such as a model factory or an effect:
 
 ```tsx
+import { computed, createModel, useModel, type ReadonlySignal } from "@preact/signals";
 import { useLiveSignal } from "@preact/signals/utils";
 
-function Detail({ selected }: { selected: Signal<string> }) {
-  const liveSelected = useLiveSignal(selected);
-  const model = useModel(() => new DetailModel(liveSelected));
-  return <DetailView model={model} />;
+const DetailModel = createModel((id: ReadonlySignal<string>) => {
+  const title = computed(() => `Item ${id.value}`);
+  return { title };
+});
+
+function Detail({ id }: { id: string }) {
+  const liveId = useLiveSignal(id);
+  const model = useModel(() => new DetailModel(liveId));
+  return <h2>{model.title}</h2>;
 }
 ```
 
-This guards against stale signal references when the parent swaps which signal it passes in.
+The hook does not unwrap a signal. With a signal argument, the result is a signal that holds the signal (`Signal<Signal<T>>`), and you read it with `.value.value`. The Preact docs and the `@preact/signals` README show `useLiveSignal(external)` with a signal and say that the local signal "stays synchronized". The source (`useLiveSignal<T>(value: T): Signal<T>`) stores the argument as it is. When a parent already passes a signal, use that signal directly.
+
+## useSignalRef
+
+`useSignalRef(initialValue)` makes a signal with a `.current` property. Use it as a `ref` when a signal effect or a computed must react to the element:
+
+```tsx
+import { useSignalEffect } from "@preact/signals";
+import { useSignalRef } from "@preact/signals/utils";
+
+function Measure() {
+  const ref = useSignalRef<HTMLDivElement | null>(null);
+
+  useSignalEffect(() => {
+    if (ref.current) console.log(ref.current.offsetWidth);
+  });
+
+  return <div ref={ref}>Measured</div>;
+}
+```
+
+A `useRef` object does not notify anyone when Preact sets `ref.current`. A `useSignalRef` signal does.
 
 ## Common Mistakes
 
@@ -127,4 +160,5 @@ This guards against stale signal references when the parent swaps which signal i
 
 - Package docs: `node_modules/@preact/signals/README.md`
 - Online: https://github.com/preactjs/signals/blob/main/packages/preact/README.md
-- Utilities: https://github.com/preactjs/signals/blob/main/packages/preact/utils/README.md
+- Utilities: https://github.com/preactjs/signals/blob/main/packages/preact/README.md#utility-components-and-hooks
+- Preact docs: https://preactjs.com/guide/v11/signals.md ("Additional Hooks")
