@@ -1,6 +1,6 @@
 ---
 name: preact-hooks-debugging
-description: "Use when Preact hooks fail with invalid hook calls, __H undefined or null errors, no-build import maps, duplicate Preact copies, useId SSR mismatches, effect scheduling or effect cleanup timing problems."
+description: "Use when Preact hooks fail with invalid hook calls, __H undefined or null errors, duplicate Preact copies in any setup, useId SSR mismatches, effect scheduling or effect cleanup timing problems."
 ---
 
 # Preact Hooks Debugging
@@ -32,7 +32,7 @@ Two distinct URLs for `preact` (different versions, or the same version fetched 
 
 ## SSR and Effects
 
-- `useId()` requires Preact on both server and client, plus `preact-render-to-string` 6.8.2 or later with Preact 11.1.0 or later. Upgrade together. Since 11.3.0, each Suspense boundary has its own `useId` counter, and the counter stays across repeated `render()` calls on one container.
+- `useId()` requires Preact on both server and client. With Preact 11.1.0 or later, an SSR renderer older than `preact-render-to-string` 6.8.2 does not recognize Preact 11 VNodes (see [preact-11-upgrade](../preact-11-upgrade/SKILL.md)). Upgrade together. Since 11.3.0, each Suspense boundary has its own `useId` counter, and the counter stays across repeated `render()` calls on one container.
 - `useEffect()` runs after paint; `useLayoutEffect()` runs during commit. Do not rely on either to create DOM that must exist for the first hydration pass — the server output must already contain it.
 - When a component unmounts, its `useEffect` cleanups run after the paint, not during the unmount. Since 11.3.0, they run before the next queued rerender at the latest. Use `useLayoutEffect` when a cleanup must run before the DOM changes.
 - Hook state values and dependencies are compared with `Object.is`. A second `setState(NaN)` does not rerender, and `NaN` is a stable dependency.

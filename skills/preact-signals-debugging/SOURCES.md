@@ -18,7 +18,8 @@ This skill joins two bases about signals debugging into one skill.
 ## Changes
 
 - One description covers both bases, so that an agent loads one skill for a signals bug. The base `signals-debugging` was a separate skill in this repository before.
-- Added to the triage: the `@preact/signals` 2.11.4 minimum for Preact 11.1.0 or later.
+- Added to the triage: the `@preact/signals` 2.11.4 minimum for Preact 11.1.0 or later. It stays inline, because it is the first triage step. `preact-11-upgrade` owns the version rules.
+- Description: removed "duplicate Preact copies". They are in `preact-hooks-debugging`.
 - Changed the "Next Skill" links from `preact-signals-no-build` to `preact-no-build`.
 - Added to "Debug Aids": a pointer to `references/signals-debug-events.md`, and signal names with `@preact/signals-preact-transform`.
 - Added links: the devtools UI package and the v11 "Debugging Signals" section.

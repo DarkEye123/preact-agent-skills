@@ -16,6 +16,8 @@ This skill adjusts one base skill for Preact 11.3.0.
 - Added: the 11.3.0 nesting warnings (#5358, #5426) and the 11.2.0 rule for `on*` props that are not functions (#5345).
 - Added: the component stack of errors that no boundary handles (11.0.1, #5297), `captureOwnerStack()` and `setupComponentStack()`.
 - Changed the link to the hydration skill (`preact-ssr-hydration`).
+- Description: removed "hydration mismatch diagnostics" and added a pointer to `preact-ssr-hydration`.
+- Changed `useRef()` to `useRef(null)` in the "Invalid event / ref" item.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced
@@ -23,6 +25,7 @@ This skill adjusts one base skill for Preact 11.3.0.
 | Old pattern in the base | New pattern | Confirmed by |
 | --- | --- | --- |
 | Links to `https://preactjs.com/guide/v10/...` | Links to the `guide/v11/*.md` pages | [llms.txt](https://preactjs.com/llms.txt) |
+| `createRef()` / `useRef()` | `createRef()` / `useRef(null)` | https://preactjs.com/guide/v11/upgrade-guide.md "`useRef` requires an initial value" |
 | `if (process.env.NODE_ENV !== 'production') { await import('preact/debug') }` as the only example | `if (import.meta.env.DEV) { await import('preact/debug') }`; `process.env.NODE_ENV` for other bundlers | https://preactjs.com/guide/v11/debugging.md "Strip devtools from production" |
 
 ## Checked against

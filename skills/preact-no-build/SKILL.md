@@ -1,6 +1,6 @@
 ---
 name: preact-no-build
-description: Use when Preact, hooks or @preact/signals run directly in the browser with no bundler - import maps, CDN ESM imports (esm.sh, unpkg), HTM tagged templates in place of JSX, JSX to HTM translation, or symptoms that signals or hooks update internally but components do not rerender.
+description: Use when Preact, hooks or @preact/signals run directly in the browser with no bundler - import maps, CDN ESM imports (esm.sh, unpkg), HTM tagged templates in place of JSX, JSX to HTM translation, or, in such a page, signals or hooks that update internally while components do not rerender.
 ---
 
 # Preact No-Build
@@ -57,8 +57,8 @@ Use `htm/preact`, not `htm/preact/standalone`, when signals are involved:
 `?external=preact` tells esm.sh not to bundle its own copy of Preact. The browser then resolves
 `preact` and `preact/hooks` through the import map.
 
-With Preact 11.1.0 or later, use `@preact/signals` 2.11.4 or later. Older versions do not
-recognize Preact 11 VNodes.
+The import map pins `@preact/signals` 2.11.4, the minimum for Preact 11.1.0 or later. The
+version rules are in the [preact-11-upgrade](../preact-11-upgrade/SKILL.md) skill.
 
 Add `react`, `react/`, and `react-dom` mappings to `preact/compat` only when using React libraries:
 

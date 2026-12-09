@@ -24,7 +24,8 @@ This skill joins three bases into one skill about Preact with no build step.
 
 - New name: `preact-no-build`. The description covers Preact, hooks and signals with no build step, and HTM.
 - The import map pins `preact@11.3.0` and `@preact/signals@2.11.4`, and maps `preact/` in place of `preact/hooks`, as the v11 no-build page does. A request on 2026-12-09 showed that `@preact/signals@2.11.4?external=preact` and `htm@3.1.1/preact?external=preact` import bare `preact` and `preact/hooks`.
-- Added: what `?external=preact` does, the `@preact/signals` 2.11.4 minimum, the React mappings with `preact/compat`, the ESM-only rule and one row in the failure table.
+- The description limits the rerender symptom to a page with no bundler.
+- Added: what `?external=preact` does, a pointer to the version rules of `preact-11-upgrade`, the React mappings with `preact/compat`, the ESM-only rule and one row in the failure table.
 - `references/htm.md`: the headings are one level higher, so that the file starts with `#`. Added the section "Closing Tags" (`<//>`). The text is otherwise a copy.
 - Not used from `developing-preact`: the rest of the skill. See the review table in the root `README.md`.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.

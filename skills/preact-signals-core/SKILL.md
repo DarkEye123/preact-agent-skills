@@ -1,6 +1,6 @@
 ---
 name: preact-signals-core
-description: Use when implementing or debugging @preact/signals-core, signal, computed, effect, batch, untracked, action, createModel, signal.value tracking, object or array updates, and reactivity that appears stale or over-eager.
+description: Use when implementing or debugging @preact/signals-core, signal, computed, effect, batch, untracked, action, signal.value tracking, object or array updates, and reactivity that appears stale or over-eager. Models (createModel, useModel) are in preact-signals-models.
 ---
 
 # Preact Signals Core

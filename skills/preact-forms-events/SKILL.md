@@ -1,6 +1,6 @@
 ---
 name: preact-forms-events
-description: "Use when building or debugging Preact forms, controlled or uncontrolled inputs, onInput versus onChange, checkbox, radio, select, textarea behavior, hydration of form state, cursor preservation, or compat event normalization."
+description: "Use when building or debugging Preact forms, controlled or uncontrolled inputs, onInput versus onChange, checkbox, radio, select, textarea behavior, cursor preservation, or compat event normalization."
 ---
 
 # Preact Forms and Events

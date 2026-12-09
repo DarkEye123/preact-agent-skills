@@ -1,6 +1,6 @@
 # Sources: preact-signals-core
 
-This skill keeps one base skill without changes.
+This skill adjusts one base skill. Only the description changed.
 
 ## Bases
 
@@ -12,6 +12,7 @@ This skill keeps one base skill without changes.
 
 ## Changes
 
+- Description: removed `createModel` and added a pointer to `preact-signals-models`, so that one skill loads for a model task.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

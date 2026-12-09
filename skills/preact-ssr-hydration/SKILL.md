@@ -52,7 +52,7 @@ hydrate(<App url={location.pathname} />, document.getElementById('app'));
 
 ## Preact 11 Versions and Changes
 
-- With Preact 11.1.0 or later, use `preact-render-to-string` 6.8.2 or later. Older versions do not recognize Preact 11 VNodes. They give errors or empty output. The `preact` peer range allows 6.7.x, so npm does not warn.
+- With Preact 11.1.0 or later, use `preact-render-to-string` 6.8.2 or later. Older versions give errors or empty output. npm does not warn about 6.7.x. The version rules are in the [preact-11-upgrade](../preact-11-upgrade/SKILL.md) skill.
 - Hydration 2.0: an async boundary (`lazy`, Suspense) can resolve to 0 DOM nodes or to 2 or more DOM nodes. Preact 10 needed exactly one DOM node. Hydration also resumes against streamed SSR output with stable comment markers.
 - `preact-render-to-string` adds `px` to numeric style values. Preact 11 core does not. Write the units yourself, for example `height: '500px'`, so that the server and the client agree.
 - `render()` has no third argument (`replaceNode`). Use `preact-root-fragment` to render into a part of a container.
@@ -75,7 +75,7 @@ hydrate(<App url={location.pathname} />, document.getElementById('app'));
 
 ## Fix Patterns
 
-- Use `useId()` only when both server and client run Preact, with `preact-render-to-string` 6.8.2 or later. Since 11.3.0, `useId` stays stable when Suspense boundaries resolve out of order.
+- Use `useId()` only when both server and client run Preact, with the renderer version above. Since 11.3.0, `useId` stays stable when Suspense boundaries resolve out of order.
 - For random, time, locale, media-query, or storage-dependent values, hydrate with the server value first and update in an effect.
 - For client-only data that must show without a flash (theme, preferences), set the DOM with a synchronous inline script before hydration. See [references/no-flicker-inline-script.md](references/no-flicker-inline-script.md).
 - Test hydrated form controls separately: `defaultValue`, `defaultChecked`, focus, selection, and textarea value are common regression surfaces.

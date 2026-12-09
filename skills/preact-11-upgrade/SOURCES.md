@@ -22,6 +22,13 @@ This skill is own text of this repository. It has no upstream base skill.
   writes Preact 11 code loads a topic skill, not this one.
 - Added a paragraph that names the topic skills.
 - The title is "Preact 11 Upgrade".
+- The `useId` rule in "Effects and hooks" names its real source. The base said that `useId`
+  needs `preact-render-to-string` 6.8.2 for SSR, with `hooks.md` as the source. The 6.8.2
+  minimum comes from `upgrade-guide.md`, "Ecosystem compatibility", and applies to all SSR with
+  Preact 11.1.0 or later. `hooks.md`, "useId", links to that section.
+- This skill owns the version rules and the `useEffect` cleanup timing rule. The topic skills
+  point to it, or keep a short copy when they need the rule to be correct (see their
+  `SOURCES.md`).
 
 ## Obsolete Patterns Replaced
 

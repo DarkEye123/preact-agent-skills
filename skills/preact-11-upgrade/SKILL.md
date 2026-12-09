@@ -155,9 +155,11 @@ export {};
 - Hooks compare state values and dependencies with `Object.is`. `NaN` is a stable value, and a
   second `setState(NaN)` does not rerender. Source: `upgrade-guide.md`, "`Object.is` for equality
   checks in hook arguments".
-- `useId` needs `preact-render-to-string` 6.8.2 or later for SSR. Since 11.3.0, each Suspense
-  boundary has its own `useId` counter, and the counter stays across repeated `render()` calls on
-  one container. Sources: `hooks.md`, "useId"; release 11.3.0 (#5370, #5402, #5423).
+- `useId` gives matching ids only when Preact renders on both the server and the client. For the
+  server render, use the `preact-render-to-string` version of [Versions and packages](#versions-and-packages).
+  Since 11.3.0, each Suspense boundary has its own `useId` counter, and the counter stays across
+  repeated `render()` calls on one container. Sources: `hooks.md`, "useId";
+  `upgrade-guide.md`, "Ecosystem compatibility"; release 11.3.0 (#5370, #5402, #5423).
 
 ## Events
 

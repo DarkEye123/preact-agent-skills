@@ -1,6 +1,6 @@
 ---
 name: preact-debug-warnings
-description: "Use when enabling preact/debug, interpreting Preact debug warnings, invalid HTML nesting or table parser problems, hydration mismatch diagnostics, duplicate keys, invalid refs/events, or component stack traces."
+description: "Use when enabling preact/debug, interpreting Preact debug warnings, invalid HTML nesting or table parser problems, duplicate keys, invalid refs/events, or component stack traces. Hydration mismatches are in preact-ssr-hydration."
 ---
 
 # Preact Debug Warnings
@@ -26,7 +26,7 @@ With `@preact/preset-vite`, debug is wired for development automatically.
 - **Undefined component** — check default vs. named imports.
 - **JSX literal passed as component** — render the VNode value directly instead of `<Foo />`.
 - **Invalid table or paragraph nesting** — browsers silently wrap or close tags, causing VDOM/DOM divergence. Compare the browser-parsed DOM (`root.innerHTML`) against your JSX tree. Since 11.3.0, `preact/debug` also warns about deeply nested illegal HTML, and follows the parser namespaces of SVG and MathML.
-- **Invalid event / ref** — event handlers must be functions or `null`; refs must be callback refs or object refs (`createRef()` / `useRef()`). Since 11.2.0, Preact ignores an `on*` prop whose value is not a function.
+- **Invalid event / ref** — event handlers must be functions or `null`; refs must be callback refs or object refs (`createRef()` / `useRef(null)`). Since 11.2.0, Preact ignores an `on*` prop whose value is not a function.
 - **Duplicate keys** — keys must be unique among siblings of the same parent.
 - **Hydration mismatch** — see the [preact-ssr-hydration](../preact-ssr-hydration/SKILL.md) skill. Compare the SSR string against what the browser parser actually produced.
 

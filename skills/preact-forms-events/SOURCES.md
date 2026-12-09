@@ -1,6 +1,6 @@
 # Sources: preact-forms-events
 
-This skill keeps one base skill. Only the doc links changed.
+This skill adjusts one base skill. Only the doc links and the description changed.
 
 ## Bases
 
@@ -13,6 +13,7 @@ This skill keeps one base skill. Only the doc links changed.
 ## Changes
 
 - Changed the doc anchors to the v11 `.md` pages.
+- Description: removed "hydration of form state". Hydration is in `preact-ssr-hydration`.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

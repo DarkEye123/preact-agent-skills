@@ -1,6 +1,6 @@
 ---
 name: preact-signals-debugging
-description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, duplicate Preact copies, React transform misses, SSR differences, issues that need a minimal reproduction, or when reading `@preact/signals-debug` output and the `@preact/signals-agent-vite` event stream.
+description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, React transform misses, SSR differences, issues that need a minimal reproduction, or when reading `@preact/signals-debug` output and the `@preact/signals-agent-vite` event stream.
 ---
 
 # Preact Signals Debugging
