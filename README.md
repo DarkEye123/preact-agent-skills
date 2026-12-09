@@ -115,9 +115,14 @@ Claude Code loads a skill folder that is a symlink. The skills page of the Claud
 > directory elsewhere on disk. Claude Code reads `SKILL.md` from the target and loads the skill
 > once even if several locations point at the same target.
 
-A local test confirmed it on 2026-12-09 with Claude Code 2.1.340. A project had
-`.claude/skills/<name>` links to `skills/<name>` of this repository. Each link went through a
-second symlink into the submodule. Claude Code listed all the linked skills.
+Local tests confirmed it on 2026-12-09 with Claude Code 2.1.340, in `claude -p` mode:
+
+- A project had `.claude/skills/<name>` links to `skills/<name>` of this repository. Each link
+  went through a second symlink into the submodule. Claude Code listed all the linked skills.
+- A consumer had this repository as a submodule, the links of way 2 in `.agents/skills/`, and
+  `.claude/skills -> ../.agents/skills`. Claude Code listed all 19 skills.
+
+The tests did not check the `/` autocomplete of the interactive mode.
 
 The docs do not tell if `.claude/skills` can itself be a symlink. GitHub issues report problems
 when a whole skills folder or `.claude` is a symlink:
