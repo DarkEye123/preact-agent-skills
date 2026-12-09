@@ -9,6 +9,13 @@ Choose the JSX runtime first, then align TypeScript, Babel, bundler aliases, and
 
 Preact 11 supports TypeScript 5.1 or later.
 
+## Contents
+
+- [Config](#config)
+- [`tsconfig.json` — Preact-only](#tsconfigjson--preact-only)
+- [`tsconfig.json` — with `preact/compat` for React libraries](#tsconfigjson--with-preactcompat-for-react-libraries)
+- [Common Types](#common-types)
+
 ## Config
 
 - **Automatic JSX transform**: `"jsx": "react-jsx"` and `"jsxImportSource": "preact"`.

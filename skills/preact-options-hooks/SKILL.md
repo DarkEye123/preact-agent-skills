@@ -7,6 +7,19 @@ description: "Use when you build a Preact plugin, devtool or test tool with the 
 
 Preact exposes a mutable `options` object (`import { options } from 'preact'`) that acts as a global hook system into the rendering pipeline. Any tool, library, or devtool can monkey-patch these hooks to observe or intercept every phase of the diff/commit cycle — no fibers, no DevTools protocol, no `bippy`.
 
+## Contents
+
+- [How to chain hooks](#how-to-chain-hooks)
+- [Available hooks and their fire order](#available-hooks-and-their-fire-order)
+  - [Less common hooks](#less-common-hooks)
+- [Accessing internal VNode properties](#accessing-internal-vnode-properties)
+- [Accessing internal Component properties](#accessing-internal-component-properties)
+- [Getting a component's display name](#getting-a-components-display-name)
+- [Finding the DOM node for a component VNode](#finding-the-dom-node-for-a-component-vnode)
+- [Detecting mount vs update](#detecting-mount-vs-update)
+- [Commit batching](#commit-batching)
+- [Important notes](#important-notes)
+
 ## How to chain hooks
 
 Always save the previous value before overwriting so other plugins (and Preact's own debug addon) keep working:

@@ -1,197 +1,142 @@
 # Preact agent skills
 
-A curated set of Preact skills for LLM coding agents, for example Claude Code and Codex. Each
-skill is a folder with a `SKILL.md` file. An agent loads a skill when its task matches the
+A set of Preact 11 skills for LLM coding agents, for example Claude Code and Codex. Each skill is
+a folder in `skills/` with a `SKILL.md` file. An agent loads a skill when its task matches the
 `description` of the skill.
 
-Most skills come from upstream sources. This repository does not change them. `skills/` also
-has own skills, written for this repository, for example `preact-11`. `AUDIT.md` lists what the
-upstream skills get wrong or do not tell for Preact 11.3.0. `UPSTREAM.md` lists the sources, the
-pinned commits and the licenses.
+- Target versions: Preact 11.3.0, `@preact/signals` 2.11.4 or later, `preact-render-to-string`
+  6.8.2 or later.
+- Most skills come from public skills of other authors. Each skill was reviewed for Preact 11.3.0,
+  then kept, adjusted or joined with similar skills. The [review table](#review-of-the-candidates)
+  lists each candidate and the decision.
+- Each skill folder has a `SOURCES.md`. It names each base (repository, path, commit, license,
+  link), the parts that came from it, the changes, and the obsolete patterns that were replaced.
+  When a base publishes a license file, the skill folder has a copy of it.
 
 ## Contents
 
-- [Layout](#layout)
-- [Skills](#skills) — the table of skills, with source, commit, license and trigger
+- [Skills](#skills) — name, purpose, bases, decision
 - [Use as a submodule](#use-as-a-submodule)
-  - [Link the skills](#link-the-skills)
-- [Symlinked skill folders](#symlinked-skill-folders) — why the symlinks work in Claude Code
-- [Update the upstream pins](#update-the-upstream-pins)
+- [Review of the candidates](#review-of-the-candidates) — every researched skill, with the reason
+- [Related sources](#related-sources) — not copied here
 - [Planned own skills](#planned-own-skills)
-
-## Layout
-
-```text
-skills/                          one folder for each skill; link this folder or its entries
-  <name> -> ../upstream/jovidecroock-skills/<name>    relative symlink into the submodule
-  signals-debugging/             copy of the MIT skill from preactjs/signals
-  preact-11/                     own skill: the Preact 11.3.0 rules
-upstream/jovidecroock-skills/    git submodule, pinned (no license, so no copy)
-AUDIT.md                         drift of each skill against Preact 11.3.0
-UPSTREAM.md                      sources, pinned commits, licenses
-```
-
-- `skills/` is the only folder that an agent loads. It has upstream skills and own skills.
-- The submodule skills are relative symlinks. They resolve only when the submodule is checked out.
 
 ## Skills
 
-| Skill | Source | Pinned commit | License | Loads when |
-| --- | --- | --- | --- | --- |
-| `preact-typescript-jsx` | JoviDeCroock/skills | `f4aecad` | none | You configure TypeScript, the JSX transform, `jsxImportSource` or JSX type augmentation. |
-| `preact-compat-aliasing` | JoviDeCroock/skills | `f4aecad` | none | You use React libraries through `preact/compat`, or you set bundler, Jest or Node aliases. |
-| `preact-no-build-vite-setup` | JoviDeCroock/skills | `f4aecad` | none | You start a project with Vite, with no build step, or in an existing pipeline. |
-| `preact-hooks-debugging` | JoviDeCroock/skills | `f4aecad` | none | Hooks fail with invalid hook calls, `__H` errors or duplicate Preact copies. |
-| `preact-debug-warnings` | JoviDeCroock/skills | `f4aecad` | none | You enable `preact/debug` or read its warnings. |
-| `preact-options-hooks` | JoviDeCroock/skills | `f4aecad` | none | You write a plugin or devtool with the `options` hooks, or read internal VNode fields. |
-| `preact-forms-events` | JoviDeCroock/skills | `f4aecad` | none | You write controlled or uncontrolled inputs, or choose `onInput` or `onChange`. |
-| `preact-ssr-prerendering` | JoviDeCroock/skills | `f4aecad` | none | You use `preact-render-to-string`, streaming or `preact-iso` prerender. |
-| `preact-hydration-mismatches` | JoviDeCroock/skills | `f4aecad` | none | The server DOM and the first client render do not agree. |
-| `preact-signals-core` | JoviDeCroock/skills | `f4aecad` | none | You use `@preact/signals-core`: `signal`, `computed`, `effect`, `batch`, `untracked`. |
-| `preact-signals-preact-integration` | JoviDeCroock/skills | `f4aecad` | none | You use `@preact/signals` in Preact components: `useSignal`, `useComputed`, `Show`, `For`. |
-| `preact-signals-models-utils` | JoviDeCroock/skills | `f4aecad` | none | You design models with `createModel` and `useModel`, or use the signal utilities. |
-| `preact-signals-testing` | JoviDeCroock/skills | `f4aecad` | none | You test code that uses signals. |
-| `preact-signals-eslint-plugin` | JoviDeCroock/skills | `f4aecad` | none | You configure the `@preact/eslint-plugin-signals` rules. |
-| `preact-signals-debugging` | JoviDeCroock/skills | `f4aecad` | none | You classify a Signals bug: stale values, missing updates, loops. |
-| `preact-signals-react-integration` | JoviDeCroock/skills | `f4aecad` | none | You use `@preact/signals-react` with React 18 or 19. |
-| `preact-signals-no-build` | JoviDeCroock/skills | `f4aecad` | none | You use signals with import maps or a CDN and no build step. |
-| `web-performance-patterns` | JoviDeCroock/skills | `f4aecad` | none (see `UPSTREAM.md`) | You profile or optimize JavaScript, CSS or DOM hot paths, or review a performance PR. |
-| `signals-debugging` | preactjs/signals | `ec46e07` | MIT | You read the `@preact/signals-debug` event stream or the `@preact/signals-agent-vite` events. |
-| `preact-11` | own | n/a | own, no license yet | You write, review or upgrade Preact 11 code: imports, refs, types, effect timing, events, custom elements, versions. |
+Decision: **keep** = copied, with only link changes; **adjust** = copied and changed for
+Preact 11; **join** = made from more than one base. The bases are in the `SOURCES.md` of each
+skill.
 
-The upstream skills are older than Preact 11.0.0. `AUDIT.md` lists their drift. The `preact-11`
-skill has the correct Preact 11.3.0 rules. When an upstream skill and `preact-11` do not agree,
-follow `preact-11`.
+| Skill | Purpose | Bases | Decision |
+| --- | --- | --- | --- |
+| `preact-11-upgrade` | Upgrade from Preact 10, and what changed in each 11.x release. | own | adjust |
+| `preact-project-setup` | Start a Preact project with Vite, `create-preact` or an existing build. | JoviDeCroock/skills | adjust |
+| `preact-no-build` | Preact, hooks, signals and HTM with import maps and no build step. | JoviDeCroock/skills (2), oaustegard/claude-skills | join |
+| `preact-typescript-jsx` | TypeScript and JSX setup, JSX types, DOM attribute and ref types. | JoviDeCroock/skills | adjust |
+| `preact-compat-aliasing` | React libraries through `preact/compat`, and the bundler and test aliases. | JoviDeCroock/skills | adjust |
+| `preact-composition-patterns` | Component APIs: compound components, providers, explicit variants, refs as props. | vercel-labs/agent-skills | adjust |
+| `preact-render-performance` | Fewer rerenders, effect dependencies, memo, lazy loading and bundle size. | vercel-labs/agent-skills | adjust |
+| `preact-forms-events` | Controlled and uncontrolled inputs, `onInput` and the events of form fields. | JoviDeCroock/skills | keep |
+| `preact-hooks-debugging` | Hook errors, two copies of Preact, effect cleanup timing. | JoviDeCroock/skills | adjust |
+| `preact-debug-warnings` | Enable `preact/debug` and read its warnings and component stacks. | JoviDeCroock/skills | adjust |
+| `preact-options-hooks` | Plugins and devtools with the `options` hooks and the internal VNode fields. | JoviDeCroock/skills | adjust |
+| `preact-ssr-hydration` | Server rendering, streaming, prerendering and hydration mismatches. | JoviDeCroock/skills (2), vercel-labs/agent-skills | join |
+| `preact-signals-core` | `@preact/signals-core`: `signal`, `computed`, `effect`, `batch`, `untracked`. | JoviDeCroock/skills | keep |
+| `preact-signals-preact-integration` | Signals in Preact components: hooks, `Show`, `For`, `useLiveSignal`. | JoviDeCroock/skills | adjust |
+| `preact-signals-models` | Models with `createModel` and `useModel`. | JoviDeCroock/skills | adjust |
+| `preact-signals-testing` | Tests for code that uses signals. | JoviDeCroock/skills | adjust |
+| `preact-signals-eslint-plugin` | The rules of `@preact/eslint-plugin-signals`. | JoviDeCroock/skills | adjust |
+| `preact-signals-debugging` | Signals bugs: stale values, missing updates, loops, the debug event stream. | JoviDeCroock/skills, preactjs/signals | join |
+| `preact-signals-react-integration` | `@preact/signals-react` in React 18 or 19 (to confirm). | JoviDeCroock/skills | keep |
+| `web-performance-patterns` | Profile and optimize JavaScript, CSS and DOM hot paths (to confirm). | JoviDeCroock/skills | keep |
 
 ## Use as a submodule
 
-Repository: `git@github.com:DarkEye123/preact-agent-skills.git`
+Repository: `git@github.com:DarkEye123/preact-agent-skills.git` (private).
 
-This repository has its own submodule. Thus, initialize the submodules recursively. If you do not,
-the skill symlinks do not resolve.
-
-```bash
-git submodule add git@github.com:DarkEye123/preact-agent-skills.git utilities/preact-agent-skills
-git submodule update --init --recursive utilities/preact-agent-skills
-```
-
-After a clone of the consumer repository, run:
-
-```bash
-git submodule update --init --recursive
-```
-
-### Link the skills
-
-Choose one of these two ways.
-
-1. The consumer has no other skills. Link the whole `skills/` folder:
+1. Add the repository as a submodule. It has no submodules of its own:
 
    ```bash
-   ln -s ../utilities/preact-agent-skills/skills .claude/skills
+   git submodule add git@github.com:DarkEye123/preact-agent-skills.git utilities/preact-agent-skills
    ```
 
-2. The consumer has its own skills, for example in `.agents/skills/`. Link each skill folder:
+   After a clone of the consumer repository, run `git submodule update --init`.
 
-   ```bash
-   (
-     cd .agents/skills
-     for s in ../../utilities/preact-agent-skills/skills/*/; do
-       ln -s "${s%/}" "$(basename "$s")"
-     done
-   )
-   ```
+2. Make the skills visible to the agent. `skills/` holds real folders, so you can copy or link
+   them.
+   - Copy, when the consumer has its own skills in `.claude/skills/`:
 
-Make sure that each link resolves:
+     ```bash
+     cp -R utilities/preact-agent-skills/skills/. .claude/skills/
+     ```
 
-```bash
-find .agents/skills -maxdepth 1 -type l ! -exec test -e {} \; -print
-```
+   - Link each skill folder, when the skills must follow the submodule commit:
 
-The command prints nothing when all links resolve.
+     ```bash
+     (
+       cd .claude/skills
+       for s in ../../utilities/preact-agent-skills/skills/*/; do
+         ln -s "${s%/}" "$(basename "$s")"
+       done
+     )
+     ```
 
-## Symlinked skill folders
+     Claude Code loads a skill folder that is a symlink
+     (https://code.claude.com/docs/en/skills). Prefer links to each skill folder to one link for
+     the whole `.claude/skills` folder.
 
-Claude Code loads a skill folder that is a symlink. The skills page of the Claude Code docs
-(https://code.claude.com/docs/en/skills, section on skill folders) says:
+3. Make sure that the agent lists the skills, for example with
+   `claude -p "List the names of the skills that you can use."`.
 
-> a `<skill-name>` entry in the enterprise, personal, or project location can be a symlink to a
-> directory elsewhere on disk. Claude Code reads `SKILL.md` from the target and loads the skill
-> once even if several locations point at the same target.
+## Review of the candidates
 
-Local tests confirmed it on 2026-12-09 with Claude Code 2.1.340, in `claude -p` mode:
+The review was done on 2026-12-09. The "to confirm" items come first: the developer decides them.
 
-- A project had `.claude/skills/<name>` links to `skills/<name>` of this repository. Each link
-  went through a second symlink into the submodule. Claude Code listed all the linked skills.
-- A consumer had this repository as a submodule, the links of way 2 in `.agents/skills/`, and
-  `.claude/skills -> ../.agents/skills`. Claude Code listed all 19 skills.
+| Candidate | Source | Decision | Reason |
+| --- | --- | --- | --- |
+| `preact-signals-react-integration` | JoviDeCroock/skills | keep, to confirm | It is about `@preact/signals-react` in React apps, not about Preact. |
+| `web-performance-patterns` | JoviDeCroock/skills | keep, to confirm | Good general web performance rules, but not about Preact. |
+| `npm-trusted-publishing` | JoviDeCroock/skills | drop, to confirm | Release engineering for npm packages, not Preact. It can help a library author. |
+| `preact-stinger` | legioncodeinc/vibe-coding-tools | drop, to confirm | AGPL-3.0-or-later, Preact 10 and 11-beta anchors, a persona, Astro and Fresh parts. Its shadow DOM widget guide can help `shadow-widget-patterns`. |
+| `preact-typescript-jsx` | JoviDeCroock/skills | adjust | Preact 11 types: attribute types from `preact`, refs as props, `useRef` initial value, TS 5.1. |
+| `preact-compat-aliasing` | JoviDeCroock/skills | adjust | Alias order, the compiler runtime, and the APIs that moved to `preact/compat` in Preact 11. |
+| `preact-no-build-vite-setup` | JoviDeCroock/skills | adjust and join | Split: the build part is `preact-project-setup`; the import map part joined `preact-no-build`. |
+| `preact-signals-no-build` | JoviDeCroock/skills | join | Joined into `preact-no-build`: same import map topic. |
+| `preact-hooks-debugging` | JoviDeCroock/skills | adjust | ESM-only Preact 11, a new duplicate-copy test, effect cleanup timing. |
+| `preact-debug-warnings` | JoviDeCroock/skills | adjust | `import.meta.env.DEV` setup, the 11.x warnings and component stacks. |
+| `preact-options-hooks` | JoviDeCroock/skills | adjust | Wrong mangled field names, Preact 11 internals. |
+| `preact-forms-events` | JoviDeCroock/skills | keep | Correct for Preact 11; only the doc links changed. |
+| `preact-ssr-prerendering` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`: the same render and hydrate contract. |
+| `preact-hydration-mismatches` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`; the Preact 10 boundary rule is now legacy. |
+| `preact-signals-core` | JoviDeCroock/skills | keep | Correct for `@preact/signals-core` 1.14.5. |
+| `preact-signals-preact-integration` | JoviDeCroock/skills | adjust | Fixed an example, the 2.11.4 minimum, `For` keys. |
+| `preact-signals-models-utils` | JoviDeCroock/skills | adjust | Now `preact-signals-models`; fixed the unbound `this` bug; the utilities are in the integration skill. |
+| `preact-signals-testing` | JoviDeCroock/skills | adjust | The Preact 11 cleanup timing in tests. |
+| `preact-signals-eslint-plugin` | JoviDeCroock/skills | adjust | The new rule `no-useless-computed` (0.3.0). |
+| `preact-signals-debugging` | JoviDeCroock/skills | join | Joined with the official `signals-debugging` skill. |
+| `review` | JoviDeCroock/skills | drop | A generic review checklist, not about Preact. |
+| `signals-debugging` | preactjs/signals | join | Joined into `preact-signals-debugging` as a reference file. |
+| `composition-patterns` | vercel-labs/agent-skills | adjust | Now `preact-composition-patterns`: React 19 and React Native to Preact 11 core. |
+| `react-best-practices` | vercel-labs/agent-skills | adjust (subset) | Now `preact-render-performance`: 25 of 70 rules apply to Preact; one rule went to `preact-ssr-hydration`. |
+| `react-view-transitions` | vercel-labs/agent-skills | drop | It teaches the React `<ViewTransition>` component, which Preact does not have. |
+| `react-native-skills` | vercel-labs/agent-skills | drop | React Native only. |
+| `deploy-to-vercel` | vercel-labs/agent-skills | drop | Vercel platform, not Preact. |
+| `vercel-cli-with-tokens` | vercel-labs/agent-skills | drop | Vercel platform, not Preact. |
+| `vercel-optimize` | vercel-labs/agent-skills | drop | Vercel platform, not Preact. |
+| `web-design-guidelines` | vercel-labs/agent-skills | drop | A UI review that does not depend on the framework; `modern-web-guidance` covers the platform. |
+| `writing-guidelines` | vercel-labs/agent-skills | drop | Writing style, not Preact. |
+| `developing-preact` (HTM part) | oaustegard/claude-skills | join | The JSX to HTM table joined `preact-no-build`. |
+| `developing-preact` (other parts) | oaustegard/claude-skills | drop | A claude.ai artifact workflow, vendor scripts, Tailwind, WebGL and a Preact 10 guide. Its `ui-sdk` reference (vercel-labs/ui on Preact 11 through `preact/compat`) is a lead for headless components. |
+| `modern-web-guidance` | GoogleChrome/modern-web-guidance | drop, reference | Web platform guidance, not Preact. The developer has it as a plugin. See [Related sources](#related-sources). |
+| `chrome-extensions` | GoogleChrome/modern-web-guidance | drop | Chrome extensions, not Preact. |
+| 34 `pracht` skills | JoviDeCroock/pracht | drop | Specific to the pracht framework. Install them with `pracht skills add`. |
+| `preact-11` | own | adjust | Now `preact-11-upgrade`: the topic skills have the same rules for daily work. |
 
-The tests did not check the `/` autocomplete of the interactive mode.
+## Related sources
 
-The docs do not tell if `.claude/skills` can itself be a symlink. GitHub issues report problems
-when a whole skills folder or `.claude` is a symlink:
-
-- anthropics/claude-code#109687 (open): a symlinked `~/.claude/skills` loads each skill two times.
-- anthropics/claude-code#36659 (closed): a symlinked `.claude` hides the skills from the
-  autocomplete.
-
-Prefer way 2 in [Link the skills](#link-the-skills) when it is possible.
-
-## Update the upstream pins
-
-### JoviDeCroock/skills
-
-1. Keep the old commit, then fetch and check out the new commit:
-
-   ```bash
-   old=$(git -C upstream/jovidecroock-skills rev-parse HEAD)
-   git -C upstream/jovidecroock-skills fetch origin
-   git -C upstream/jovidecroock-skills log --oneline HEAD..origin/main
-   git -C upstream/jovidecroock-skills checkout <commit>
-   ```
-
-2. Look for skills that were added, renamed or removed:
-
-   ```bash
-   git -C upstream/jovidecroock-skills diff --stat "$old" HEAD
-   ```
-
-3. Add or remove the symlinks in `skills/`. Make sure that each link resolves:
-
-   ```bash
-   find skills -maxdepth 1 -type l ! -exec test -e {} \; -print
-   ```
-
-4. Update the commit and the date in `README.md` and `UPSTREAM.md`.
-5. Audit the changed skills again, and update `AUDIT.md`.
-6. Commit the submodule pointer and the documentation together:
-
-   ```bash
-   git add upstream/jovidecroock-skills skills README.md UPSTREAM.md AUDIT.md
-   git commit -m "chore: update JoviDeCroock/skills to <short-commit>"
-   ```
-
-### preactjs/signals
-
-1. Find the last commit on `main`:
-
-   ```bash
-   gh api repos/preactjs/signals/commits/main --jq .sha
-   ```
-
-2. Download the skill file and the license at that commit:
-
-   ```bash
-   gh api "repos/preactjs/signals/contents/skills/signals-debugging/SKILL.md?ref=<commit>" \
-     --jq .content | base64 -d > skills/signals-debugging/SKILL.md
-   gh api "repos/preactjs/signals/contents/LICENSE?ref=<commit>" \
-     --jq .content | base64 -d > skills/signals-debugging/LICENSE
-   ```
-
-3. Read the diff. Do not add local changes to `SKILL.md`.
-4. Update the commit and the date in `skills/signals-debugging/NOTICE.md`, `README.md` and
-   `UPSTREAM.md`.
-5. Audit the skill again, and update `AUDIT.md`.
+- `GoogleChrome/modern-web-guidance` (Apache-2.0): modern web platform guidance. Its
+  custom element guides help with widgets in a shadow root. Use the plugin; this repository does
+  not copy it.
 
 ## Planned own skills
 
@@ -206,5 +151,5 @@ These skills are not written yet:
   - focus across roots (`shadowRoot.activeElement`);
   - the outside-press timing of a headless dialog;
   - the own glue of the headless library (Base UI or Zag.js) under `preact/compat`.
-- Companion source: `GoogleChrome/modern-web-guidance` (its custom-element guides). This
-  repository does not include it.
+- Leads: the custom element guides of `modern-web-guidance`, and the shadow DOM widget guide of
+  `preact-stinger` (AGPL-3.0-or-later, so read it, do not copy it).

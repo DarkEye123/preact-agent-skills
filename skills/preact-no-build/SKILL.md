@@ -5,6 +5,16 @@ description: Use when Preact, hooks or @preact/signals run directly in the brows
 
 # Preact No-Build
 
+## Contents
+
+- [Core Approach](#core-approach)
+- [Working Import Map Pattern](#working-import-map-pattern)
+- [HTM](#htm)
+- [Diagnosis Checklist](#diagnosis-checklist)
+- [Common Failure Modes](#common-failure-modes)
+- [What Not To Do](#what-not-to-do)
+- [References](#references)
+
 ## Core Approach
 
 No-build setups must load one Preact singleton. If HTM, Preact, hooks, and signals each resolve their own copy of Preact, signals and hooks can update internally while components never rerender.

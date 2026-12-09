@@ -5,6 +5,16 @@ description: Use when designing or debugging Preact Signals models, including cr
 
 # Preact Signals Models
 
+## Contents
+
+- [Core Approach](#core-approach)
+- [createModel Pattern](#createmodel-pattern)
+- [useModel Pattern](#usemodel-pattern)
+- [State Shape](#state-shape)
+- [Read-Only Signals in the Model Interface](#read-only-signals-in-the-model-interface)
+- [Common Mistakes](#common-mistakes)
+- [References](#references)
+
 ## Core Approach
 
 Use models for cohesive signal state plus actions. A model should contain signals, actions, and nested objects containing only signals and actions. `useModel()` creates one model instance for a component lifetime and disposes it on unmount.

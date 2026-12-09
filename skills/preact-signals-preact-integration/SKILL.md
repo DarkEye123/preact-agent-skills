@@ -5,6 +5,16 @@ description: Use when working with @preact/signals in Preact components, includi
 
 # Preact Signals Preact Integration
 
+## Contents
+
+- [Core Approach](#core-approach)
+- [Component State](#component-state)
+- [Rendering Choices](#rendering-choices)
+- [Show And For](#show-and-for)
+- [useLiveSignal](#uselivesignal)
+- [Common Mistakes](#common-mistakes)
+- [References](#references)
+
 ## Core Approach
 
 In Preact, reading `signal.value` during component render subscribes the component. Passing a signal object directly as JSX text or a supported DOM attribute can skip component rerenders and update the DOM directly.

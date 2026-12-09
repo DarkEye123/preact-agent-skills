@@ -7,6 +7,14 @@ description: "Use when migrating React code or libraries to Preact, configuring 
 
 Start by deciding whether the code needs React ecosystem compatibility. Use Preact core for Preact-native apps; use `preact/compat` when React libraries import `react`, `react-dom`, or React JSX runtimes.
 
+## Contents
+
+- [Alias Checklist](#alias-checklist)
+- [Config Examples](#config-examples)
+- [What Moves to `preact/compat` in Preact 11](#what-moves-to-preactcompat-in-preact-11)
+- [The React API Surface of `preact/compat`](#the-react-api-surface-of-preactcompat)
+- [Pitfalls](#pitfalls)
+
 ## Alias Checklist
 
 - **Vite with `@preact/preset-vite`**: aliases are handled for you — just install the preset.
