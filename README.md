@@ -18,31 +18,32 @@ a folder in `skills/` with a `SKILL.md` file. An agent loads a skill when its ta
 - [Skills](#skills) — name, purpose, bases, decision
 - [Use as a submodule](#use-as-a-submodule)
 - [Review of the candidates](#review-of-the-candidates) — every researched skill, with the reason
+- [Open items](#open-items) — license and scope questions for the developer
 - [Related sources](#related-sources) — not copied here
 - [Planned own skills](#planned-own-skills)
 
 ## Skills
 
-Decision: **keep** = copied, with only link changes; **adjust** = copied and changed for
+Decision: **keep** = copied with no content change; **adjust** = copied and changed for
 Preact 11; **join** = made from more than one base. The bases are in the `SOURCES.md` of each
 skill.
 
 | Skill | Purpose | Bases | Decision |
 | --- | --- | --- | --- |
 | `preact-11-upgrade` | Upgrade from Preact 10, and what changed in each 11.x release. | own | adjust |
-| `preact-project-setup` | Start a Preact project with Vite, `create-preact` or an existing build. | JoviDeCroock/skills | adjust |
+| `preact-project-setup` | Start a Preact project with Vite and `@preact/preset-vite`, `create-preact` or an existing build. | JoviDeCroock/skills | adjust |
 | `preact-no-build` | Preact, hooks, signals and HTM with import maps and no build step. | JoviDeCroock/skills (2), oaustegard/claude-skills | join |
 | `preact-typescript-jsx` | TypeScript and JSX setup, JSX types, DOM attribute and ref types. | JoviDeCroock/skills | adjust |
 | `preact-compat-aliasing` | React libraries through `preact/compat`, and the bundler and test aliases. | JoviDeCroock/skills | adjust |
 | `preact-composition-patterns` | Component APIs: compound components, providers, explicit variants, refs as props. | vercel-labs/agent-skills | adjust |
 | `preact-render-performance` | Fewer rerenders, effect dependencies, memo, lazy loading and bundle size. | vercel-labs/agent-skills | adjust |
-| `preact-forms-events` | Controlled and uncontrolled inputs, `onInput` and the events of form fields. | JoviDeCroock/skills | keep |
+| `preact-forms-events` | Controlled and uncontrolled inputs, `onInput` and the events of form fields. | JoviDeCroock/skills | adjust |
 | `preact-hooks-debugging` | Hook errors, two copies of Preact, effect cleanup timing. | JoviDeCroock/skills | adjust |
 | `preact-debug-warnings` | Enable `preact/debug` and read its warnings and component stacks. | JoviDeCroock/skills | adjust |
 | `preact-options-hooks` | Plugins and devtools with the `options` hooks and the internal VNode fields. | JoviDeCroock/skills | adjust |
 | `preact-ssr-hydration` | Server rendering, streaming, prerendering and hydration mismatches. | JoviDeCroock/skills (2), vercel-labs/agent-skills | join |
-| `preact-signals-core` | `@preact/signals-core`: `signal`, `computed`, `effect`, `batch`, `untracked`. | JoviDeCroock/skills | keep |
-| `preact-signals-preact-integration` | Signals in Preact components: hooks, `Show`, `For`, `useLiveSignal`. | JoviDeCroock/skills | adjust |
+| `preact-signals-core` | `@preact/signals-core`: `signal`, `computed`, `effect`, `batch`, `untracked`. | JoviDeCroock/skills | adjust |
+| `preact-signals-preact-integration` | Signals in Preact components: hooks, `Show`, `For`, `useLiveSignal`, `useSignalRef`. | JoviDeCroock/skills | adjust |
 | `preact-signals-models` | Models with `createModel` and `useModel`. | JoviDeCroock/skills | adjust |
 | `preact-signals-testing` | Tests for code that uses signals. | JoviDeCroock/skills | adjust |
 | `preact-signals-eslint-plugin` | The rules of `@preact/eslint-plugin-signals`. | JoviDeCroock/skills | adjust |
@@ -94,10 +95,10 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 
 | Candidate | Source | Decision | Reason |
 | --- | --- | --- | --- |
-| `preact-signals-react-integration` | JoviDeCroock/skills | keep, to confirm | It is about `@preact/signals-react` in React apps, not about Preact. |
-| `web-performance-patterns` | JoviDeCroock/skills | keep, to confirm | Good general web performance rules, but not about Preact. |
-| `npm-trusted-publishing` | JoviDeCroock/skills | drop, to confirm | Release engineering for npm packages, not Preact. It can help a library author. |
-| `preact-stinger` | legioncodeinc/vibe-coding-tools | drop, to confirm | AGPL-3.0-or-later, Preact 10 and 11-beta anchors, a persona, Astro and Fresh parts. Its shadow DOM widget guide can help `shadow-widget-patterns`. |
+| `preact-signals-react-integration` | JoviDeCroock/skills | keep, to confirm | It is about `@preact/signals-react` in React apps, not about Preact. Decide: keep or drop. |
+| `web-performance-patterns` | JoviDeCroock/skills | keep, to confirm | Good general web performance rules, but not about Preact. Decide: keep or drop. |
+| `npm-trusted-publishing` | JoviDeCroock/skills | drop, to confirm | Release engineering for npm packages, not Preact. It can help a library author. Decide: keep or drop. |
+| `preact-stinger` | legioncodeinc/vibe-coding-tools | drop, to confirm | AGPL-3.0-or-later, Preact 10 and 11-beta anchors, a persona, Astro and Fresh parts. Its shadow DOM widget guide can help `shadow-widget-patterns`. Decide: keep or drop. |
 | `preact-typescript-jsx` | JoviDeCroock/skills | adjust | Preact 11 types: attribute types from `preact`, refs as props, `useRef` initial value, TS 5.1. |
 | `preact-compat-aliasing` | JoviDeCroock/skills | adjust | Alias order, the compiler runtime, and the APIs that moved to `preact/compat` in Preact 11. |
 | `preact-no-build-vite-setup` | JoviDeCroock/skills | adjust and join | Split: the build part is `preact-project-setup`; the import map part joined `preact-no-build`. |
@@ -105,10 +106,10 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 | `preact-hooks-debugging` | JoviDeCroock/skills | adjust | ESM-only Preact 11, a new duplicate-copy test, effect cleanup timing. |
 | `preact-debug-warnings` | JoviDeCroock/skills | adjust | `import.meta.env.DEV` setup, the 11.x warnings and component stacks. |
 | `preact-options-hooks` | JoviDeCroock/skills | adjust | Wrong mangled field names, Preact 11 internals. |
-| `preact-forms-events` | JoviDeCroock/skills | keep | Correct for Preact 11; only the doc links changed. |
+| `preact-forms-events` | JoviDeCroock/skills | adjust | Correct for Preact 11; only the doc links and the description changed. |
 | `preact-ssr-prerendering` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`: the same render and hydrate contract. |
 | `preact-hydration-mismatches` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`; the Preact 10 boundary rule is now legacy. |
-| `preact-signals-core` | JoviDeCroock/skills | keep | Correct for `@preact/signals-core` 1.14.5. |
+| `preact-signals-core` | JoviDeCroock/skills | adjust | Correct for `@preact/signals-core` 1.14.5; the description no longer names models. |
 | `preact-signals-preact-integration` | JoviDeCroock/skills | adjust | Fixed an example, the 2.11.4 minimum, `For` keys. |
 | `preact-signals-models-utils` | JoviDeCroock/skills | adjust | Now `preact-signals-models`; fixed the unbound `this` bug; the utilities are in the integration skill. |
 | `preact-signals-testing` | JoviDeCroock/skills | adjust | The Preact 11 cleanup timing in tests. |
@@ -117,7 +118,7 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 | `review` | JoviDeCroock/skills | drop | A generic review checklist, not about Preact. |
 | `signals-debugging` | preactjs/signals | join | Joined into `preact-signals-debugging` as a reference file. |
 | `composition-patterns` | vercel-labs/agent-skills | adjust | Now `preact-composition-patterns`: React 19 and React Native to Preact 11 core. |
-| `react-best-practices` | vercel-labs/agent-skills | adjust (subset) | Now `preact-render-performance`: 25 of 70 rules apply to Preact; one rule went to `preact-ssr-hydration`. |
+| `react-best-practices` | vercel-labs/agent-skills | adjust (subset) | Now `preact-render-performance`: 28 of 70 rules apply to Preact; one rule went to `preact-ssr-hydration`. |
 | `react-view-transitions` | vercel-labs/agent-skills | drop | It teaches the React `<ViewTransition>` component, which Preact does not have. |
 | `react-native-skills` | vercel-labs/agent-skills | drop | React Native only. |
 | `deploy-to-vercel` | vercel-labs/agent-skills | drop | Vercel platform, not Preact. |
@@ -131,6 +132,20 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 | `chrome-extensions` | GoogleChrome/modern-web-guidance | drop | Chrome extensions, not Preact. |
 | 34 `pracht` skills | JoviDeCroock/pracht | drop | Specific to the pracht framework. Install them with `pracht skills add`. |
 | `preact-11` | own | adjust | Now `preact-11-upgrade`: the topic skills have the same rules for daily work. |
+
+## Open items
+
+These items are for the developer to decide. This repository does not decide them.
+
+- License of this repository (to confirm). The repository has no `LICENSE` file for its own text.
+  Decide the license before the repository becomes public.
+- Reuse of the JoviDeCroock/skills text (to confirm). That repository publishes no license. The
+  skills credit it in `SOURCES.md`. Decide if this is enough for a public repository, or ask the
+  author.
+- Known gap: no skill covers everyday Preact authoring. Examples are hooks in general, context,
+  error boundaries, `Suspense`, `preact-iso` routing and custom elements
+  (`preact-custom-element`). `preact-composition-patterns` covers only the design of component
+  APIs.
 
 ## Related sources
 

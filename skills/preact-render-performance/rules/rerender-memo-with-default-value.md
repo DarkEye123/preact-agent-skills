@@ -22,6 +22,7 @@ import { memo } from 'preact/compat'
 
 const UserAvatar = memo(function UserAvatar({ onClick = () => {} }: { onClick?: () => void }) {
   // ...
+  return null
 })
 
 // Used without optional onClick
@@ -35,6 +36,7 @@ const NOOP = () => {};
 
 const UserAvatar = memo(function UserAvatar({ onClick = NOOP }: { onClick?: () => void }) {
   // ...
+  return null
 })
 
 // Used without optional onClick

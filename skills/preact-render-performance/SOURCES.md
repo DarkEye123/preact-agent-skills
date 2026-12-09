@@ -6,9 +6,9 @@ This skill takes a subset of one base skill and adjusts it from React and Next.j
 
 - `vercel-labs/agent-skills`, path `skills/react-best-practices`
   - Commit: `5a37a6329fbad3666c3207392a6a7c0110e92efb` (the `main` branch on 2026-11-20).
-  - License as published: MIT as declared in the `SKILL.md` frontmatter (`license: MIT`). The repository has no `LICENSE` file, and GitHub shows no license.
+  - License as published: MIT, as the `README.md` of the repository ("## License", "MIT"), its `packages/*/package.json` files and the `SKILL.md` frontmatter (`license: MIT`) say. The repository has no `LICENSE` file and no copyright notice, so there is no license text to copy. GitHub shows no license.
   - Link: https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices
-  - Part used: 25 of the 70 rule files in `rules/` (the list is in `SKILL.md`). The last change to the folder is `dc8367e` (2026-04-14). The rule `rendering-hydration-no-flicker` went to `preact-ssr-hydration`.
+  - Part used: 28 of the 70 rule files in `rules/` (the list is in `SKILL.md`). The last change to the folder is `dc8367e` (2026-04-14). The rule `rendering-hydration-no-flicker` went to `preact-ssr-hydration`.
 
 ## Changes
 
@@ -30,8 +30,17 @@ This skill takes a subset of one base skill and adjusts it from React and Next.j
 - `bundle-dynamic-imports`: rewritten with `lazy` and `Suspense` from `preact/compat`, and `lazy` with `Route` from `preact-iso`.
 - `bundle-defer-third-party`: rewritten. The Next.js layout and `@vercel/analytics` example is now a dynamic `import()` after `render()`.
 - `bundle-conditional`, `bundle-preload`: `React.Dispatch<React.SetStateAction<T>>` changed to `Dispatch<StateUpdater<T>>`; removed the sentence about SSR bundles (a Next.js build claim); added a `preact-iso` `preload()` example.
-- Not taken from the base: `async-*` (6), `server-*` (10), `js-*` (12), `client-swr-dedup`, `client-event-listeners`, `client-localstorage-schema`, `bundle-analyzable-paths`, `rendering-activity`, `rendering-resource-hints`, `rendering-script-defer-async`, `rendering-usetransition-loading`, `rendering-hydration-suppress-warning`, `rerender-transitions`, `rerender-use-deferred-value`. The reasons are in `SKILL.md` "Not Included" and in the review table of the root `README.md`.
-- The TSX examples passed `tsc` against `preact@11.3.0`, `preact-iso@2.12.2` and `lodash-es` (with stub declarations for the names that the rules do not define). Two fragments with a `// ...` body in `rerender-memo-with-default-value` fail the `memo` overload, because the body returns nothing. They are as in the base.
+- Not taken from the base: 41 rule files. The reasons are in `SKILL.md` "Not Included".
+  - `async-*`: 6 files.
+  - `server-*`: 10 files.
+  - `js-*`: 14 files.
+  - `client-*`: `client-swr-dedup`, `client-event-listeners`, `client-localstorage-schema`.
+  - `bundle-*`: `bundle-analyzable-paths`.
+  - `rendering-*`: `rendering-activity`, `rendering-resource-hints`, `rendering-script-defer-async`, `rendering-usetransition-loading`, `rendering-hydration-suppress-warning`.
+  - `rerender-*`: `rerender-transitions`, `rerender-use-deferred-value`.
+  - Count: 28 taken, 1 moved to `preact-ssr-hydration`, 41 not taken; 70 in all.
+- The TSX examples passed `tsc` against `preact@11.3.0`, `preact-iso@2.12.2` and `lodash-es` (with stub declarations for the names that the rules do not define). The two examples of `rerender-memo-with-default-value` have a `// ...` body. They got a `return null` line, so that they type-check.
+- `rerender-lazy-state-init`: removed the `react` tag from the frontmatter.
 
 ## Obsolete Patterns Replaced
 
