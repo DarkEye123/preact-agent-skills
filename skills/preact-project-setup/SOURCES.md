@@ -17,7 +17,9 @@ This skill adjusts the build-step part of one base skill for Preact 11.3.0. The 
 - Moved the "Import Maps" section to `preact-no-build`.
 - Changed "JSX Setup": Babel automatic runtime with `importSource: "preact"` first, then the classic runtime, as the v11 Getting Started page does. Added a Babel config example.
 - Added: Preact 11 ships only ES modules.
-- Added: the section "Ecosystem Versions".
+- Added: the section "Ecosystem Versions". It points to `preact-11-upgrade`, which owns the version rules.
+- Added: the section "Vite with `@preact/preset-vite`" with a `vite.config.ts` example (type-checked against `vite` 8.4.2 and `@preact/preset-vite` 2.10.6), and what the preset does (compat aliases, `preact/debug` in development, Prefresh, prerender).
+- Removed the TypeScript JSX bullets. They are in `preact-typescript-jsx`. The description says so.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced
@@ -32,3 +34,5 @@ This skill adjusts the build-step part of one base skill for Preact 11.3.0. The 
 
 - https://preactjs.com/guide/v11/getting-started.md
 - https://preactjs.com/guide/v11/upgrade-guide.md
+- https://preactjs.com/guide/v11/debugging.md (`@preact/preset-vite` imports `preact/debug` in development)
+- `@preact/preset-vite@2.10.6` `dist/esm/index.d.mts` (options `reactAliasesEnabled`, `prefreshEnabled`, `prerender`)

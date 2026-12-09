@@ -1,6 +1,6 @@
 ---
 name: preact-compat-aliasing
-description: "Use when migrating React code or libraries to Preact, configuring preact/compat, bundler aliases, react/jsx-runtime, react-dom, Jest, Node SSR aliases, or diagnosing duplicate React/Preact copies and compat behavior differences."
+description: "Use when migrating React code or libraries to Preact, configuring preact/compat, bundler aliases, react/jsx-runtime, react-dom, Jest, Node SSR aliases, or diagnosing React loaded next to Preact and compat behavior differences."
 ---
 
 # Preact Compat Aliasing
@@ -19,9 +19,9 @@ Start by deciding whether the code needs React ecosystem compatibility. Use Prea
 
 - **Vite with `@preact/preset-vite`**: aliases are handled for you — just install the preset.
 - **Webpack/Rollup/Parcel**: alias `react` → `preact/compat`, `react-dom/test-utils` → `preact/test-utils`, `react-dom` → `preact/compat`, and `react/jsx-runtime` → `preact/jsx-runtime`. Put `react-dom/test-utils` before `react-dom`.
-- **Node SSR**: bundler aliases do not apply. Use package aliases such as `"react": "npm:@preact/compat"` and `"react-dom": "npm:@preact/compat"` in `package.json` when the runtime imports React directly.
-- **TypeScript**: add `paths` for `react`, `react/jsx-runtime`, `react-dom`, and `react-dom/*`. `skipLibCheck` may be needed for third-party React library types.
-- **Jest / test runners**: mirror the same aliases in `moduleNameMapper` or resolver config.
+- **Node SSR**: bundler aliases do not apply. Use package aliases such as `"react": "npm:@preact/compat"` and `"react-dom": "npm:@preact/compat"` in `package.json` when the runtime imports React directly. `@preact/compat` loads `preact/compat` with `require()`, and Preact 11 ships only ES modules, so the Node version must support `require()` of an ES module. A test on Node 24.23.0 with `preact@11.3.0` and `@preact/compat` 18.3.2 loaded it with `require('react')` and with `import`.
+- **TypeScript**: add `paths` for `react`, `react/jsx-runtime`, `react-dom`, and `react-dom/*`. The `tsconfig.json` example is in the [preact-typescript-jsx](../preact-typescript-jsx/SKILL.md) skill.
+- **Jest / test runners**: mirror the same aliases in `moduleNameMapper` or resolver config. Jest must also transform Preact, because Preact 11 ships only ES modules.
 
 ## Config Examples
 
@@ -62,6 +62,11 @@ Jest:
 ```js
 // jest.config.js
 module.exports = {
+  testEnvironment: 'jsdom',
+  transform: {
+    '^.+\\.m?[jt]sx?$': 'babel-jest',
+  },
+  transformIgnorePatterns: ['/node_modules/(?!preact/)'],
   moduleNameMapper: {
     '^react$': 'preact/compat',
     '^react-dom/test-utils$': 'preact/test-utils',
@@ -70,6 +75,13 @@ module.exports = {
   },
 };
 ```
+
+Jest cannot load the `.mjs` files of Preact 11 without a transform. The `transform` and
+`transformIgnorePatterns` lines tell `babel-jest` to transform `.mjs` files and Preact in
+`node_modules`. The Babel config must convert ES modules to CommonJS (`@babel/preset-env` does
+this by default). The full Jest setup is in
+[Preact Testing Library](https://preactjs.com/guide/v11/preact-testing-library.md) ("Setting up
+Jest").
 
 The exact-match Jest mapper does not map `react/compiler-runtime`. Add
 `'^react/compiler-runtime$': 'preact/compat/compiler-runtime'` when the code was compiled with
