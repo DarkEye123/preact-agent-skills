@@ -1,0 +1,3 @@
+[submodule "upstream/jovidecroock-skills"]
+	path = upstream/jovidecroock-skills
+	url = https://github.com/JoviDeCroock/skills.git
