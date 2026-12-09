@@ -4,9 +4,10 @@ A curated set of Preact skills for LLM coding agents, for example Claude Code an
 skill is a folder with a `SKILL.md` file. An agent loads a skill when its task matches the
 `description` of the skill.
 
-The skills come from upstream sources. This repository does not change them. `AUDIT.md` lists
-what the upstream skills get wrong or do not tell for Preact 11.3.0. `UPSTREAM.md` lists the
-sources, the pinned commits and the licenses.
+Most skills come from upstream sources. This repository does not change them. `skills/` also
+has own skills, written for this repository, for example `preact-11`. `AUDIT.md` lists what the
+upstream skills get wrong or do not tell for Preact 11.3.0. `UPSTREAM.md` lists the sources, the
+pinned commits and the licenses.
 
 ## Contents
 
@@ -24,12 +25,13 @@ sources, the pinned commits and the licenses.
 skills/                          one folder for each skill; link this folder or its entries
   <name> -> ../upstream/jovidecroock-skills/<name>    relative symlink into the submodule
   signals-debugging/             copy of the MIT skill from preactjs/signals
+  preact-11/                     own skill: the Preact 11.3.0 rules
 upstream/jovidecroock-skills/    git submodule, pinned (no license, so no copy)
 AUDIT.md                         drift of each skill against Preact 11.3.0
 UPSTREAM.md                      sources, pinned commits, licenses
 ```
 
-- `skills/` is the only folder that an agent loads.
+- `skills/` is the only folder that an agent loads. It has upstream skills and own skills.
 - The submodule skills are relative symlinks. They resolve only when the submodule is checked out.
 
 ## Skills
@@ -55,9 +57,11 @@ UPSTREAM.md                      sources, pinned commits, licenses
 | `preact-signals-no-build` | JoviDeCroock/skills | `f4aecad` | none | You use signals with import maps or a CDN and no build step. |
 | `web-performance-patterns` | JoviDeCroock/skills | `f4aecad` | none (see `UPSTREAM.md`) | You profile or optimize JavaScript, CSS or DOM hot paths, or review a performance PR. |
 | `signals-debugging` | preactjs/signals | `ec46e07` | MIT | You read the `@preact/signals-debug` event stream or the `@preact/signals-agent-vite` events. |
+| `preact-11` | own | n/a | own, no license yet | You write, review or upgrade Preact 11 code: imports, refs, types, effect timing, events, custom elements, versions. |
 
-Read `AUDIT.md` before you trust a skill for Preact 11. The upstream skills are older than
-Preact 11.0.0.
+The upstream skills are older than Preact 11.0.0. `AUDIT.md` lists their drift. The `preact-11`
+skill has the correct Preact 11.3.0 rules. When an upstream skill and `preact-11` do not agree,
+follow `preact-11`.
 
 ## Use as a submodule
 
@@ -193,18 +197,6 @@ Prefer way 2 in [Link the skills](#link-the-skills) when it is possible.
 
 These skills are not written yet:
 
-- `preact-11-overrides`: short delta rules for Preact 11.3.0 over the upstream skills:
-  - the findings of `AUDIT.md`;
-  - the import policy: `preact` and `preact/hooks`, or `preact/compat`;
-  - no `px` suffix in core;
-  - refs as props;
-  - `useRef` with an initial value;
-  - the `useEffect` cleanup after the paint;
-  - no uppercase custom event props;
-  - `@preact/signals` 2.11.4 or later;
-  - ESM only;
-  - `createPortal` in core;
-  - no `useTransition` or `useDeferredValue` (stubs in `preact/compat`).
 - `shadow-widget-patterns`:
   - custom elements with shadow roots;
   - one render root for each element;

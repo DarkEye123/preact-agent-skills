@@ -1,8 +1,8 @@
 # Audit against Preact 11.3.0
 
-This audit compares each skill in `skills/` with Preact 11.3.0. Each section quotes the skill
-line exactly. Then it gives the correct rule and its source. The audit does not change the
-upstream files.
+This audit compares each upstream skill in `skills/` with Preact 11.3.0. Each section quotes the
+skill line exactly. Then it gives the correct rule and its source. The audit does not change the
+upstream files. The own skill `preact-11` states the correct rules.
 
 - Audit date: 2026-12-09.
 - Upstream commits: `JoviDeCroock/skills` at `f4aecad`, `preactjs/signals` at `ec46e07`.
