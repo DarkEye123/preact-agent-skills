@@ -9,6 +9,8 @@ description: Use when working with @preact/signals in Preact components, includi
 
 In Preact, reading `signal.value` during component render subscribes the component. Passing a signal object directly as JSX text or a supported DOM attribute can skip component rerenders and update the DOM directly.
 
+Use `@preact/signals` 2.11.4 or later with Preact 11.1.0 or later. Older versions do not recognize Preact 11 VNodes.
+
 ## Component State
 
 Create component-local signals with hooks, not `signal()` in render:
@@ -29,6 +31,8 @@ function Counter() {
 ```
 
 Calling `signal()` in a component body creates a new signal on every render — use `useSignal()` so the signal persists across renders.
+
+`useSignalEffect` runs its callback in a `useEffect`. In Preact 11, its cleanup on unmount runs after the paint, not during the unmount. In a test, flush the effects before you assert the result of the cleanup.
 
 ## Rendering Choices
 
@@ -65,8 +69,8 @@ Do not apply the React adapter limitation to Preact; React does not support sign
 `Show` and `For` optimize around signals. They should not be used to smuggle non-signal parent values into cached children.
 
 ```tsx
-const showDetails = useSignal(false);
-const items = useSignal<Item[]>([]);
+const showDetails = signal(false);
+const items = signal<Item[]>([]);
 
 function App() {
   return (
@@ -80,6 +84,8 @@ function Item({ item, showDetails }: { item: Item; showDetails: Signal<boolean> 
   return <li>{item.id}{showDetails.value && ` - ${item.createdAt}`}</li>;
 }
 ```
+
+`For` caches each rendered child by the item value. The key of a cached child is its index when it first rendered. After removals and inserts, two children can get the same key. When the list changes in that way, pass `getKey={(item) => item.id}` to give each child a stable key (in `@preact/signals` 2.11.4, not in the README yet).
 
 If existing `For` children do not react to parent values, pass signals down or lift the child into a component. That behavior is intentional — rerendering on arbitrary non-signal changes would remove much of `For` and `Show`'s value.
 

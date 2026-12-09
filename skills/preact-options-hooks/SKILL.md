@@ -1,6 +1,6 @@
 ---
 name: preact-options-hooks
-description: Preact guidelines to use the global options hooks for extending preact.
+description: "Use when you build a Preact plugin, devtool or test tool with the global `options` hooks, or read internal VNode and component fields (mangled names such as `__c`, `__e`, `__k`, `__H`). Preact 11.3.0 internals."
 ---
 
 # Preact Options Hooks
@@ -57,10 +57,12 @@ During a single render cycle the hooks fire in this order:
 | `options.vnode` | `options.vnode` | Called when a VNode is created (`createElement` / JSX). Can mutate the vnode. |
 | `options.event` | `options.event` | Called before DOM events are processed. |
 | `options.debounceRendering` | `options.debounceRendering` | Called so renders can be batched, by default this is `queueMicrotask`. |
+| `options.requestAnimationFrame` | `options.requestAnimationFrame` | Controls the scheduling of effects in `preact/hooks`. |
+| `options.useDebugValue` | `options.useDebugValue` | Called when the `useDebugValue` hook is called. |
 
 ## Accessing internal VNode properties
 
-Preact 10.x mangles internal properties. The key ones on a VNode:
+Preact mangles internal properties. The key ones on a VNode in Preact 11.3.0:
 
 | Property | Mangled | Type | Meaning |
 |---|---|---|---|
@@ -68,7 +70,8 @@ Preact 10.x mangles internal properties. The key ones on a VNode:
 | dom | `__e` | `Element \| Text \| null` | First DOM node produced by this VNode |
 | children | `__k` | `VNode[] \| null` | Child VNodes |
 | parent | `__` | `VNode \| null` | Parent VNode |
-| flags | `__b` | `number` | Internal diff flags / start offset |
+| depth | `__b` | `number` | Depth of the VNode in the tree |
+| flags | `__u` | `number` | Internal diff flags |
 | index | `__i` | `number` | Index in parent's children array |
 
 Specifically for `flags`, they have a certain bit-wise meaning, where `1<<7` means that the vnode is suspended and `1<<5` means that the node is hydrating.
@@ -79,11 +82,17 @@ Specifically for `flags`, they have a certain bit-wise meaning, where `1<<7` mea
 |---|---|---|---|
 | vnode | `__v` | `VNode` | The VNode this component rendered |
 | nextState | `__s` | `object` | Pending state (before commit) |
-| dirty | `__d` | `boolean` | Whether component is queued for re-render |
-| force | `__f` | `boolean` | Whether `forceUpdate()` was called |
+| bits | `__g` | `number` | Bit field: `1 << 3` means queued for re-render (dirty), `1 << 2` means `forceUpdate()` was called |
 | hooks | `__H` | `{ __: HookState[], __h: HookState[] } \| null` | Hooks state container. `__` is the ordered list; `__h` is pending effects. |
 
 Each `HookState` has `__` (the current value) and `__H` (deps array, if applicable).
+
+Preact 11 changes to internals:
+
+- Preact 11 removed the `__d` (dirty) and `__f` (force) fields of a component. They are bits of `__g`. In 11, `__f` is a different field.
+- `Component.base` is removed. Use `this.__v.__e`, or walk the child VNodes (see below).
+- Since 11.1.0, a VNode has the marker `constructor: Symbol.for('pv')`. `isValidElement` checks it. A tool that creates VNode-like objects must set it.
+- Since 11.3.0, `preact/hooks` uses the internal option hook `__k` (flush effects) to run the effect cleanups of unmounted components before a queued rerender. Chain it as any other hook.
 
 ## Getting a component's display name
 
@@ -114,7 +123,7 @@ function getDOMNode(vnode) {
 
 ## Detecting mount vs update
 
-A component is mounting if there is no previous props snapshot / no `alternate`. The simplest approach: track whether you've seen the component instance before (e.g., via a WeakMap or a custom property on the `vnode.__c`).
+A component is mounting if there is no previous props snapshot. The simplest approach: track whether you've seen the component instance before (e.g., via a WeakMap or a custom property on the `vnode.__c`).
 
 ## Commit batching
 
@@ -124,12 +133,14 @@ A component is mounting if there is no previous props snapshot / no `alternate`.
 
 - These hooks are **synchronous** — they run inline during diffing. Keep them fast.
 - `options.__b` fires for *all* VNodes (host elements too), not just components. Filter with `typeof vnode.type === 'function'` when you only care about components, `string` for dom-nodes or null for text-nodes.
-- The mangled names (`__b`, `__r`, `__c`, `__h`, `__e`, etc.) are stable across Preact 10.x and are the canonical way to access internals — Preact's own addons (`preact/debug`, `preact/devtools`) use them.
+- The mangled names (`__b`, `__r`, `__c`, `__h`, `__e`, etc.) are the canonical way to access internals — Preact's own addons (`preact/debug`, `preact/devtools`) use them. They can change in a major version without an extended announcement: Preact 11 changed some of them. Check `mangle.json` of the Preact version that you target.
 - `options.diffed` fires bottom-up (children before parents). `options.__b` fires top-down.
 - Always chain (save + call previous hook) to avoid breaking other addons.
 
 Some examples of real-world usage:
 
-- [preact/hooks](https://github.com/preactjs/preact/tree/v10.x/hooks/src/index.js)
+- [preact/hooks](https://github.com/preactjs/preact/blob/11.3.0/hooks/src/index.js)
 - [@preact/signals](https://github.com/preactjs/signals/tree/main/packages/preact/src/index.ts)
 - [preact-suspense](https://github.com/JoviDeCroock/preact-suspense/tree/main/src/suspense.ts)
+
+Doc anchors: [Option Hooks](https://preactjs.com/guide/v11/options.md), [`mangle.json` at 11.3.0](https://github.com/preactjs/preact/blob/11.3.0/mangle.json).

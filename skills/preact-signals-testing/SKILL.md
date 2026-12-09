@@ -56,6 +56,7 @@ expect(screen.getByText("1")).toBeInTheDocument();
 - Testing only `signal.value` and missing the UI subscription behavior.
 - Reusing module-level signals across tests without reset.
 - Forgetting to unmount rendered components so effects keep running.
+- Asserting the result of a `useSignalEffect` or `useEffect` cleanup right after an unmount. In Preact 11 these cleanups run after the paint. Flush the effects first, for example with `act()`.
 - Reading `.value` after `await` and expecting dependency tracking.
 - Assuming React and Preact adapters have identical JSX attribute behavior.
 
@@ -63,3 +64,4 @@ expect(screen.getByText("1")).toBeInTheDocument();
 
 - Vitest: https://vitest.dev/
 - Testing Library: https://testing-library.com/docs/
+- Preact Testing Library: https://preactjs.com/guide/v11/preact-testing-library.md

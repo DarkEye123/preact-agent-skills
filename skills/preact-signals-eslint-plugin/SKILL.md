@@ -1,6 +1,6 @@
 ---
 name: preact-signals-eslint-plugin
-description: Use when configuring, extending, or debugging @preact/eslint-plugin-signals rules for Preact Signals misuse, including conditional value reads, signal truthiness, signal writes in computed, values after await, and signal creation in component bodies.
+description: Use when configuring, extending, or debugging @preact/eslint-plugin-signals rules for Preact Signals misuse, including conditional value reads, signal truthiness, signal writes in computed, values after await, signal creation in component bodies, and useless computeds.
 ---
 
 # Preact Signals ESLint Plugin
@@ -21,7 +21,8 @@ Oxlint:
     "@preact/signals/no-value-after-await": "error",
     "@preact/signals/no-signal-truthiness": "warn",
     "@preact/signals/no-signal-in-component-body": "error",
-    "@preact/signals/no-conditional-value-read": "error"
+    "@preact/signals/no-conditional-value-read": "error",
+    "@preact/signals/no-useless-computed": "warn"
   }
 }
 ```
@@ -50,7 +51,8 @@ export default [
       "signals/no-value-after-await": "error",
       "signals/no-signal-truthiness": "warn",
       "signals/no-signal-in-component-body": "error",
-      "signals/no-conditional-value-read": "error"
+      "signals/no-conditional-value-read": "error",
+      "signals/no-useless-computed": "warn"
     }
   }
 ];
@@ -65,6 +67,7 @@ export default [
 | `no-signal-truthiness` | `if (signal)` and similar always-truthy checks |
 | `no-signal-in-component-body` | `signal()`, `computed()`, `effect()` created on every render |
 | `no-conditional-value-read` | `.value` reads hidden behind non-reactive guards |
+| `no-useless-computed` | `computed()` or `useComputed()` that only returns another signal's `.value` unchanged (added in 0.3.0) |
 
 ## Common Limitations
 

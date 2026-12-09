@@ -62,4 +62,4 @@ function Upper() {
 
 SSR form controls are sensitive to initial attributes and live properties. Regression-prone surfaces: `value`, `checked`, `defaultValue`, `defaultChecked`, focus, cursor selection, textarea content, and select options across `hydrate()`. Assert them in integration tests.
 
-Doc anchors: [Forms](https://preactjs.com/guide/v10/forms), [Differences to React](https://preactjs.com/guide/v10/differences-to-react).
+Doc anchors: [Forms](https://preactjs.com/guide/v11/forms.md), [Differences to React](https://preactjs.com/guide/v11/differences-to-react.md).

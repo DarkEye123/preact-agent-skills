@@ -1,0 +1,34 @@
+# Sources: preact-project-setup
+
+This skill adjusts the build-step part of one base skill for Preact 11.3.0. The no-build part of the same base is in `preact-no-build`.
+
+## Bases
+
+- `JoviDeCroock/skills`, path `preact-no-build-vite-setup/SKILL.md`
+  - Commit: `f4aecad977ce6d82fb88020172dc2961422472ba` (the `main` branch on 2026-09-15).
+  - License as published: none published. The repository has no `LICENSE` file, and GitHub shows no license.
+  - Link: https://github.com/JoviDeCroock/skills/blob/f4aecad977ce6d82fb88020172dc2961422472ba/preact-no-build-vite-setup/SKILL.md
+  - Part used: the "Choices" and "JSX Setup" sections.
+
+## Changes
+
+- New name: `preact-project-setup`. The base covered two topics. This skill keeps the setup with a build step.
+- New description: no-build triggers moved to `preact-no-build`.
+- Moved the "Import Maps" section to `preact-no-build`.
+- Changed "JSX Setup": Babel automatic runtime with `importSource: "preact"` first, then the classic runtime, as the v11 Getting Started page does. Added a Babel config example.
+- Added: Preact 11 ships only ES modules.
+- Added: the section "Ecosystem Versions".
+- Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
+
+## Obsolete Patterns Replaced
+
+| Old pattern in the base | New pattern | Confirmed by |
+| --- | --- | --- |
+| Links to `https://preactjs.com/guide/v10/...` | Links to the `guide/v11/*.md` pages | [llms.txt](https://preactjs.com/llms.txt) |
+| Babel classic JSX (`pragma: "h"`) as the only Babel setup | Babel automatic runtime with `importSource: "preact"`; classic as the alternative | https://preactjs.com/guide/v11/getting-started.md "Setting up JSX" |
+| UMD or `dist/*.js` bundles possible (not stated) | ESM only; no `preact/dist/preact.min.js` | https://preactjs.com/guide/v11/upgrade-guide.md "Preact is distributed as ESM" |
+
+## Checked against
+
+- https://preactjs.com/guide/v11/getting-started.md
+- https://preactjs.com/guide/v11/upgrade-guide.md

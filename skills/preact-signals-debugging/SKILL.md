@@ -1,6 +1,6 @@
 ---
 name: preact-signals-debugging
-description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, duplicate Preact copies, React transform misses, devtools/debug output, SSR differences, or issues that need a minimal reproduction.
+description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, duplicate Preact copies, React transform misses, SSR differences, issues that need a minimal reproduction, or when reading `@preact/signals-debug` output and the `@preact/signals-agent-vite` event stream.
 ---
 
 # Preact Signals Debugging
@@ -11,7 +11,7 @@ Classify the failure before editing code: core reactivity, Preact adapter, React
 
 ## Triage Checklist
 
-1. Confirm package names and versions: `@preact/signals-core`, `@preact/signals`, `@preact/signals-react`, `@preact/signals-react-transform`, `preact`, `react`.
+1. Confirm package names and versions: `@preact/signals-core`, `@preact/signals`, `@preact/signals-react`, `@preact/signals-react-transform`, `preact`, `react`. With Preact 11.1.0 or later, `@preact/signals` older than 2.11.4 does not recognize Preact 11 VNodes: the symptoms are errors or empty output. Check this version first.
 2. Check whether the app is Preact or React. The adapters differ.
 3. Verify the signal write is an assignment to `.value`, not deep mutation.
 4. Verify the subscribed `.value` read actually executes at runtime.
@@ -24,12 +24,12 @@ Classify the failure before editing code: core reactivity, Preact adapter, React
 
 | Symptom | Likely Boundary | Next Skill |
 | --- | --- | --- |
-| Effect logs but component does not rerender | Adapter or duplicate Preact | `preact-signals-preact-integration` or `preact-signals-no-build` |
+| Effect logs but component does not rerender | Adapter or duplicate Preact | `preact-signals-preact-integration` or `preact-no-build` |
 | Object field changed but subscribers stale | Core signal semantics | `preact-signals-core` |
 | React component reads `.value` but does not update | React tracking setup | `preact-signals-react-integration` |
 | Signal works in text but not `checked` or `disabled` | React DOM attribute limitation | `preact-signals-react-integration` |
 | `For` children ignore parent variable changes | Cached utility children | `preact-signals-preact-integration` |
-| CDN example behaves differently from npm | Version drift or duplicate Preact | `preact-signals-no-build` |
+| CDN example behaves differently from npm | Version drift or duplicate Preact | `preact-no-build` |
 
 ## Minimal Reproduction Standard
 
@@ -46,11 +46,14 @@ Keep the reproduction focused:
 ## Debug Aids
 
 - Add `preact/debug` in Preact apps for development warnings.
-- Use `@preact/signals-debug` and the devtools packages when debugging graph behavior.
+- Use `@preact/signals-debug` and the devtools packages when debugging graph behavior. To read its updates, or the event stream of the Vite plugin `@preact/signals-agent-vite`, follow [references/signals-debug-events.md](references/signals-debug-events.md). It tells how to build a timeline from the events and how to report the first contradiction.
+- Give signals names, so that the debug output is readable. In Preact, the Babel plugin `@preact/signals-preact-transform` names `useSignal` and `useComputed` calls.
 - In React transform work, set `DEBUG=signals:react-transform:*` to inspect transform decisions.
 - Use browser tests for DOM updater behavior; unit tests can miss adapter integration problems.
 
 ## References
 
 - Debug package: `node_modules/@preact/signals-debug/README.md` (https://github.com/preactjs/signals/blob/main/packages/debug/README.md)
-- Devtools: https://github.com/preactjs/signals/blob/main/packages/devtools-adapter/README.md
+- Devtools UI: https://github.com/preactjs/signals/blob/main/packages/devtools-ui
+- Devtools adapter: https://github.com/preactjs/signals/blob/main/packages/devtools-adapter/README.md
+- Preact docs, "Debugging Signals": https://preactjs.com/guide/v11/debugging.md

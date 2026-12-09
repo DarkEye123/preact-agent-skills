@@ -1,0 +1,30 @@
+# Sources: preact-11-upgrade
+
+This skill is own text of this repository. It has no upstream base skill.
+
+## Bases
+
+- Own skill `skills/preact-11/SKILL.md` at commit `eb6240c` of this repository. License: none
+  yet (own text).
+- The facts come from these sources. Each rule in `SKILL.md` names its source:
+  - the Preact v11 docs: https://preactjs.com/guide/v11/upgrade-guide.md, `typescript.md`,
+    `differences-to-react.md`, `hooks.md`, `web-components.md`, `debugging.md`, `options.md`,
+    `no-build-workflows.md` (index: https://preactjs.com/llms.txt);
+  - the release notes of Preact 11.0.0 to 11.3.0 (https://github.com/preactjs/preact/releases);
+  - the `preactjs/preact` source at tag `11.3.0` (`961992e`): `compat/src/hooks.js`,
+    `mangle.json`.
+
+## Changes
+
+- New name: `preact-11-upgrade` (was `preact-11`).
+- New description: the skill is for an upgrade from Preact 10 and for the question "which
+  release changed this". The topic skills have the same rules for daily work. Thus an agent that
+  writes Preact 11 code loads a topic skill, not this one.
+- Added a paragraph that names the topic skills.
+- The title is "Preact 11 Upgrade".
+
+## Obsolete Patterns Replaced
+
+None. The rules were checked again on 2026-12-09 against the v11 docs (upgrade guide: refs,
+React compatibility, custom event names, `useEffect` cleanup timing, ESM, ecosystem versions;
+`web-components.md`: properties and attributes).
