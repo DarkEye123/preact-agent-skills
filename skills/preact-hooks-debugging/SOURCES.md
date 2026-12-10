@@ -16,6 +16,7 @@ This skill adjusts one base skill for Preact 11.3.0.
 - Added: Preact 11 core ships only ES modules, so a mixed CommonJS and ESM install is no longer a cause of two copies.
 - Changed the regular expression of the duplicate-copy diagnostic. The old one matched no Preact 11 URL. The new one matched the `unpkg`, `esm.sh` and Vite dependency URLs in a local test.
 - Changed the `useId` item: Preact on both sides; an SSR renderer older than 6.8.2 does not recognize Preact 11 VNodes (pointer to `preact-11-upgrade`); the 11.3.0 fixes.
+- SSR split (2026-12-10): the SSR text moved to `ssr/preact-ssr-hydration` (opt-in): the `useId` rule for the server and the client (with the renderer version), and the sentence that the server output must contain the DOM for the first hydration pass. The 11.3.0 `useId` counter rule stays. The section "SSR and Effects" is now "Effects and `useId`", and the description no longer names "useId SSR mismatches". One pointer line was added.
 - The cleanup timing rule stays here in full, because this skill diagnoses that symptom. `preact-11-upgrade` owns the rule.
 - Added: `useEffect` cleanup timing on unmount (11.0.0 and #5416 in 11.3.0), and `Object.is` for hook arguments.
 - Changed the link to the no-build skill (`preact-no-build`).

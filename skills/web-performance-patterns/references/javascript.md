@@ -10,8 +10,6 @@ read the original before applying it, because most wins are conditional on the w
   [pnpm#6317](https://github.com/pnpm/pnpm/pull/6317),
   [ckeditor5#17296](https://github.com/ckeditor/ckeditor5/pull/17296) and
   [#17586](https://github.com/ckeditor/ckeditor5/pull/17586).
-- **Skip work that cannot affect output.** Non-reactive hooks do not need to run during SSR.
-  [TanStack Start#6497](https://github.com/TanStack/router/pull/6497).
 - **Replace measurement with math.** An early-exit calculation avoids a forced DOM read entirely.
   [recharts#3953](https://github.com/recharts/recharts/pull/3953).
 - **Throttle progress and logging.** npm's install progress bar made `npm i` measurably slower.
@@ -34,11 +32,7 @@ read the original before applying it, because most wins are conditional on the w
 
 ## 3. Allocate less
 
-- **`Promise`s are not free.** Avoid creating them per-node in SSR and template hot paths.
-  [vuejs/core#11340](https://github.com/vuejs/core/pull/11340),
-  [astro#13195](https://github.com/withastro/astro/pull/13195),
-  [streaming templates](https://lorenzofox.dev/posts/html-streaming-part-2/).
-  Long promise chains also cannot be collected until they settle —
+- **`Promise`s are not free.** Long promise chains also cannot be collected until they settle —
   [Cribl](https://cribl.io/blog/promise-chaining-memory-leak/).
 - **`new URL()` is expensive.** Gate it behind a cheap string check.
   [TanStack Router#6447](https://github.com/TanStack/router/pull/6447). Build query strings with

@@ -19,6 +19,7 @@ This skill joins two bases about signals debugging into one skill.
 
 - One description covers both bases, so that an agent loads one skill for a signals bug. The base `signals-debugging` was a separate skill in this repository before.
 - Added to the triage: the `@preact/signals` 2.11.4 minimum for Preact 11.1.0 or later. It stays inline, because it is the first triage step. `preact-11-upgrade` owns the version rules.
+- SSR split (2026-12-10): the sentence of triage step 8 ("server renders do not track rerender subscriptions") moved to `ssr/preact-ssr-hydration` (`references/compat-and-signals.md`, opt-in). Step 8 now points there. The description and the first paragraph no longer name SSR.
 - Description: removed "duplicate Preact copies". They are in `preact-hooks-debugging`.
 - Changed the "Next Skill" links from `preact-signals-no-build` to `preact-no-build`.
 - Added to "Debug Aids": a pointer to `references/signals-debug-events.md`, and signal names with `@preact/signals-preact-transform`.

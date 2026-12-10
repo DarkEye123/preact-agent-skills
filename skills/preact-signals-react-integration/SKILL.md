@@ -1,6 +1,6 @@
 ---
 name: preact-signals-react-integration
-description: Use when working with @preact/signals-react in React applications, including the Babel transform, useSignals, React 18 or 19 behavior, JSX children versus attributes, SSR, render props, and signal tracking failures.
+description: Use when working with @preact/signals-react in React applications, including the Babel transform, useSignals, React 18 or 19 behavior, JSX children versus attributes, render props, and signal tracking failures.
 ---
 
 # Preact Signals React Integration
@@ -77,10 +77,11 @@ Signals as DOM attributes are not supported by the React integration. Use `.valu
 
 Passing a bare signal as a DOM attribute may have worked accidentally in some React 18 setups, but it is not a documented guarantee and is especially visible with React 19 — always read `.value`.
 
-## SSR And Render Props
+## Render Props
 
-- React SSR APIs do not track signals in server environments because SSR renders do not rerender.
 - Avoid signal reads hidden inside render props. Put the signal read in a transformed child component or set transform `mode: "all"` when that is appropriate.
+
+For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 ## Common Mistakes
 

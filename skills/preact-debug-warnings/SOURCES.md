@@ -15,8 +15,8 @@ This skill adjusts one base skill for Preact 11.3.0.
 - The enable example uses `import.meta.env.DEV` with a top-level `await`, as the v11 Debugging page does. Added that other bundlers use flags such as `process.env.NODE_ENV`.
 - Added: the 11.3.0 nesting warnings (#5358, #5426) and the 11.2.0 rule for `on*` props that are not functions (#5345).
 - Added: the component stack of errors that no boundary handles (11.0.1, #5297), `captureOwnerStack()` and `setupComponentStack()`.
-- Changed the link to the hydration skill (`preact-ssr-hydration`).
-- Description: removed "hydration mismatch diagnostics" and added a pointer to `preact-ssr-hydration`.
+- Description: removed "hydration mismatch diagnostics".
+- SSR split (2026-12-10): the "Hydration mismatch" item (with the link to the hydration skill) moved to `ssr/preact-ssr-hydration` (opt-in). Its sentence "Compare the SSR string against what the browser parser actually produced" is already in the intro of that skill. The description no longer points to the hydration skill. One pointer line was added. The words `hydrate()` in "Undefined render parent" stay: they name an API.
 - Changed `useRef()` to `useRef(null)` in the "Invalid event / ref" item.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 

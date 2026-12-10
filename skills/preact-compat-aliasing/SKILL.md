@@ -1,6 +1,6 @@
 ---
 name: preact-compat-aliasing
-description: "Use when migrating React code or libraries to Preact, configuring preact/compat, bundler aliases, react/jsx-runtime, react-dom, Jest, Node SSR aliases, or diagnosing React loaded next to Preact and compat behavior differences."
+description: "Use when migrating React code or libraries to Preact, configuring preact/compat, bundler aliases, react/jsx-runtime, react-dom, Jest, or diagnosing React loaded next to Preact and compat behavior differences."
 ---
 
 # Preact Compat Aliasing
@@ -19,7 +19,6 @@ Start by deciding whether the code needs React ecosystem compatibility. Use Prea
 
 - **Vite with `@preact/preset-vite`**: aliases are handled for you — just install the preset.
 - **Webpack/Rollup/Parcel**: alias `react` → `preact/compat`, `react-dom/test-utils` → `preact/test-utils`, `react-dom` → `preact/compat`, and `react/jsx-runtime` → `preact/jsx-runtime`. Put `react-dom/test-utils` before `react-dom`.
-- **Node SSR**: bundler aliases do not apply. Use package aliases such as `"react": "npm:@preact/compat"` and `"react-dom": "npm:@preact/compat"` in `package.json` when the runtime imports React directly. `@preact/compat` loads `preact/compat` with `require()`, and Preact 11 ships only ES modules, so the Node version must support `require()` of an ES module. A test on Node 24.23.0 with `preact@11.3.0` and `@preact/compat` 18.3.2 loaded it with `require('react')` and with `import`.
 - **TypeScript**: add `paths` for `react`, `react/jsx-runtime`, `react-dom`, and `react-dom/*`. The `tsconfig.json` example is in the [preact-typescript-jsx](../preact-typescript-jsx/SKILL.md) skill.
 - **Jest / test runners**: mirror the same aliases in `moduleNameMapper` or resolver config. Jest must also transform Preact, because Preact 11 ships only ES modules.
 
@@ -118,9 +117,10 @@ These are in core. They are not a reason to add `preact/compat`:
 ## Pitfalls
 
 - Do not allow two Preact copies in one app. Hook failures and context splits often trace back to duplicate module instances — check bundler dedupe, linked packages, and import maps.
-- `preact/compat/client` provides React-style `createRoot()` and `hydrateRoot()` wrappers, but hydration still uses Preact hydration semantics.
+- `preact/compat/client` provides a React-style `createRoot()` wrapper.
 - Core Preact events are DOM-native. Compat normalizes common React event names and behavior, but UI libraries can still depend on React scheduler, focus, portal, or synthetic event quirks.
-- SSR and browser bundles must agree on aliases and JSX runtime. A mixed core/compat render path is a common hydration-mismatch source.
+
+For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 Observed risk areas: Radix/floating-ui event behavior, newer React API surface, type conflicts, and mixed module hook failures.
 

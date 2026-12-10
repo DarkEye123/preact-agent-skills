@@ -1,6 +1,6 @@
 # Sources: preact-signals-react-integration
 
-This skill keeps one base skill without changes. Its scope is React, not Preact: the review table in the root `README.md` marks it "to confirm".
+This skill keeps one base skill. The only change is the SSR split (see "Changes"). Its scope is React, not Preact: the review table in the root `README.md` marks it "to confirm".
 
 ## Bases
 
@@ -12,6 +12,7 @@ This skill keeps one base skill without changes. Its scope is React, not Preact:
 
 ## Changes
 
+- SSR split (2026-12-10): the bullet "React SSR APIs do not track signals in server environments" moved to `ssr/preact-ssr-hydration` (`references/compat-and-signals.md`, opt-in). The section "SSR And Render Props" is now "Render Props", and the description no longer names SSR. One pointer line was added.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

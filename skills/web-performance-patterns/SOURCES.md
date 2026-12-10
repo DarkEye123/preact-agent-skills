@@ -1,6 +1,6 @@
 # Sources: web-performance-patterns
 
-This skill keeps one base skill without changes. It is not about Preact: the review table in the root `README.md` marks it "to confirm".
+This skill keeps one base skill. The only change is the SSR split (see "Changes"). It is not about Preact: the review table in the root `README.md` marks it "to confirm".
 
 ## Bases
 
@@ -12,6 +12,7 @@ This skill keeps one base skill without changes. It is not about Preact: the rev
 
 ## Changes
 
+- SSR split (2026-12-10): moved to `ssr/preact-ssr-hydration` (`references/server-render-speed.md`, opt-in): the bullet "Skip work that cannot affect output" (non-reactive hooks during SSR) and the first part of the bullet about `Promise`s in SSR and template hot paths. The tip about long promise chains stays. The example "(e.g. skip non-reactive hooks during SSR)" of the priority ladder was removed. One pointer line was added. Not moved: the word "prerendered" (an APNG) in `references/rendering.md`.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

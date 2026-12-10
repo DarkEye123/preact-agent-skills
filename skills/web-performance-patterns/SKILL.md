@@ -39,8 +39,7 @@ is a rule you may apply unmeasured.
 
 Work top-down. Step 5 is where most people start and where the least value is.
 
-1. **Do less work.** Cache, memoize, early-exit, skip work that cannot affect the output (e.g. skip
-   non-reactive hooks during SSR). The largest wins in the corpus are all here.
+1. **Do less work.** Cache, memoize, early-exit, skip work that cannot affect the output. The largest wins in the corpus are all here.
 2. **Change the complexity.** `O(n²)` → `O(n)` with a frequency map; linear scan → binary search;
    array `shift` → linked list; regex → finite state machine.
 3. **Allocate less.** Objects, closures, `Promise`s, `new URL()`, streams, and intermediate arrays in
@@ -57,6 +56,8 @@ Work top-down. Step 5 is where most people start and where the least value is.
 | [references/javascript.md](references/javascript.md) | Hidden classes and monomorphism, allocation, data structures, strings and regex, transpilation cost, caching |
 | [references/rendering.md](references/rendering.md) | Layout/paint/composite, selectors and style recalc, animations, INP, loading |
 | [references/tooling.md](references/tooling.md) | TypeScript type-check performance, Node/CLI/build, test-suite speed, benchmark harnesses |
+
+For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 ## Reviewing a performance PR
 

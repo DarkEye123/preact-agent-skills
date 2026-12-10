@@ -13,7 +13,8 @@ This skill adjusts one base skill. Only the doc links and the description change
 ## Changes
 
 - Changed the doc anchors to the v11 `.md` pages.
-- Description: removed "hydration of form state". Hydration is in `preact-ssr-hydration`.
+- Description: removed "hydration of form state". Hydration is in `ssr/preact-ssr-hydration`.
+- SSR split (2026-12-10): the section "Hydration" moved to `ssr/preact-ssr-hydration` ("Fix Patterns", opt-in). A pointer line took its place.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

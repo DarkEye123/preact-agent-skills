@@ -1,6 +1,6 @@
 ---
 name: preact-11-upgrade
-description: "Use when you upgrade a project or a library from Preact 10 to Preact 11 (11.0 to 11.3), or when you must know which Preact 11 release changed a behavior: ESM-only packages, the minimum versions of TypeScript, `@preact/signals` and `preact-render-to-string`, behavior that moved to `preact/compat`, refs as props, the reduced `JSX` namespace, `useEffect` cleanup timing, custom event names, custom elements and removed APIs."
+description: "Use when you upgrade a project or a library from Preact 10 to Preact 11 (11.0 to 11.3), or when you must know which Preact 11 release changed a behavior: ESM-only packages, the minimum versions of TypeScript and `@preact/signals`, behavior that moved to `preact/compat`, refs as props, the reduced `JSX` namespace, `useEffect` cleanup timing, custom event names, custom elements and removed APIs."
 ---
 
 # Preact 11 Upgrade
@@ -8,8 +8,7 @@ description: "Use when you upgrade a project or a library from Preact 10 to Prea
 Rules for an upgrade to Preact 11.0 to 11.3.0. Each rule names its source.
 
 The topic skills in this repository have the same rules for daily work, for example
-`preact-typescript-jsx`, `preact-compat-aliasing`, `preact-hooks-debugging` and
-`preact-ssr-hydration`. Use this skill for the upgrade checklist. The doc pages are at
+`preact-typescript-jsx`, `preact-compat-aliasing` and `preact-hooks-debugging`. Use this skill for the upgrade checklist. The doc pages are at
 `https://preactjs.com/guide/v11/<page>.md`. The release notes are at
 `https://github.com/preactjs/preact/releases`.
 
@@ -35,12 +34,10 @@ The topic skills in this repository have the same rules for daily work, for exam
   - Some `preact/compat` entries, for example `preact/compat/server`, keep CommonJS wrappers.
   - Source: `upgrade-guide.md`, "Preact is distributed as ESM".
 - Use TypeScript 5.1 or later. Source: `upgrade-guide.md`, "Supported TypeScript Versions".
-- With Preact 11.1.0 or later, use `@preact/signals` 2.11.4 or later and
-  `preact-render-to-string` 6.8.2 or later. Older versions do not recognize Preact 11 VNodes. They
-  can give errors or empty output.
-  - The `preact@11.3.0` peer range is `preact-render-to-string >=6.7.0`, so npm does not warn
-    about 6.7.x. Pin 6.8.2 or later yourself.
+- With Preact 11.1.0 or later, use `@preact/signals` 2.11.4 or later. Older versions do not
+  recognize Preact 11 VNodes. They can give errors or empty output.
   - Source: `upgrade-guide.md`, "Ecosystem compatibility"; release 11.1.0.
+- For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 - In a no-build page, map `preact` and `preact/` to one exact version. Add `?external=preact` to
   CDN packages that import Preact, for example `https://esm.sh/htm@3.1.1/preact?external=preact`.
   Two Preact copies break hooks and signals. Source: `no-build-workflows.md`.
@@ -61,8 +58,6 @@ React behavior below, or when a React library needs it.
 
 - Sources: `upgrade-guide.md`, "Move automatic `px` suffixing ...", "Move `defaultProps`
   support ...", "Portals in core"; `differences-to-react.md`.
-- `preact-render-to-string` still adds `px` to numbers. Write the units to keep the server and
-  client output the same. Source: `upgrade-guide.md`.
 - `preact/compat` has `use()`, `useEffectEvent()`, `useSyncExternalStore()` with
   `getServerSnapshot`, and the context argument of `Children.map()` and `Children.forEach()`.
   Source: `upgrade-guide.md`, "React compatibility".
@@ -155,11 +150,9 @@ export {};
 - Hooks compare state values and dependencies with `Object.is`. `NaN` is a stable value, and a
   second `setState(NaN)` does not rerender. Source: `upgrade-guide.md`, "`Object.is` for equality
   checks in hook arguments".
-- `useId` gives matching ids only when Preact renders on both the server and the client. For the
-  server render, use the `preact-render-to-string` version of [Versions and packages](#versions-and-packages).
-  Since 11.3.0, each Suspense boundary has its own `useId` counter, and the counter stays across
-  repeated `render()` calls on one container. Sources: `hooks.md`, "useId";
-  `upgrade-guide.md`, "Ecosystem compatibility"; release 11.3.0 (#5370, #5402, #5423).
+- Since 11.3.0, each Suspense boundary has its own `useId` counter, and the counter stays across
+  repeated `render()` calls on one container. Sources: `hooks.md`, "useId"; release 11.3.0
+  (#5370, #5402, #5423).
 
 ## Events
 
@@ -185,8 +178,6 @@ export {};
 - Preact sets a prop as a property when the element has a property or a setter with that name.
   Otherwise, it sets an attribute. Write the exact property name, for example `someProperty`.
   Preact does not change the case or add dashes.
-- `preact-render-to-string` does not serialize object properties. The client sets them at
-  hydration.
 - Sources: `web-components.md`, "Properties and Attributes".
 
 ## Removed core APIs

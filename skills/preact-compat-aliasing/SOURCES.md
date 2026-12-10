@@ -21,6 +21,7 @@ This skill adjusts one base skill for Preact 11.3.0.
 - Added to the Node SSR item: `@preact/compat` loads `preact/compat` with `require()`, so Node must support `require()` of an ES module. Added the result of a local test.
 - The TypeScript item points to `preact-typescript-jsx`, which owns the `tsconfig.json` example.
 - Description: "duplicate React/Preact copies" is now "React loaded next to Preact". Duplicate Preact copies are in `preact-hooks-debugging`.
+- SSR split (2026-12-10): moved to `ssr/preact-ssr-hydration` (opt-in), file `references/compat-and-signals.md`: the "Node SSR" item of the alias checklist (with the local test result above), the `hydrateRoot()` part of the `preact/compat/client` item, and the pitfall that the SSR and browser bundles must agree on aliases (now in the "Hydration Contract"). The description no longer names "Node SSR aliases". One pointer line was added.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced

@@ -1,13 +1,13 @@
 ---
 name: preact-signals-debugging
-description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, React transform misses, SSR differences, issues that need a minimal reproduction, or when reading `@preact/signals-debug` output and the `@preact/signals-agent-vite` event stream.
+description: Use when diagnosing Preact Signals bugs, stale renders, missing updates, memory leaks, React transform misses, issues that need a minimal reproduction, or when reading `@preact/signals-debug` output and the `@preact/signals-agent-vite` event stream.
 ---
 
 # Preact Signals Debugging
 
 ## Core Approach
 
-Classify the failure before editing code: core reactivity, Preact adapter, React adapter, no-build/CDN singleton, transform configuration, SSR, or devtools/debugging. Most reported issues reduce to one of those boundaries.
+Classify the failure before editing code: core reactivity, Preact adapter, React adapter, no-build/CDN singleton, transform configuration, or devtools/debugging. Most reported issues reduce to one of those boundaries.
 
 ## Triage Checklist
 
@@ -18,7 +18,7 @@ Classify the failure before editing code: core reactivity, Preact adapter, React
 5. Check whether the value is rendered as `{signal}` or `{signal.value}` and whether direct DOM optimization is expected.
 6. For React, verify the Babel transform or `useSignals()` is present.
 7. For no-build setups, check duplicate Preact copies.
-8. For SSR, remember server renders do not track rerender subscriptions.
+8. For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 ## Fast Symptom Map
 

@@ -1,11 +1,15 @@
 # Preact agent skills
 
 A set of Preact 11 skills for LLM coding agents, for example Claude Code and Codex. Each skill is
-a folder in `skills/` with a `SKILL.md` file. An agent loads a skill when its task matches the
-`description` of the skill.
+a folder with a `SKILL.md` file. An agent loads a skill when its task matches the `description` of
+the skill.
 
-- Target versions: Preact 11.3.0, `@preact/signals` 2.11.4 or later, `preact-render-to-string`
-  6.8.2 or later.
+- Two folders:
+  - `skills/` has the general skills. They are for a client-only app (SPA). They have no SSR
+    guidance. Link all of them.
+  - `ssr/` has the SSR skills. They are opt-in. An agent must not load them by default. Add them
+    only for a project that renders HTML on a server or at build time.
+- Target versions: Preact 11.3.0, `@preact/signals` 2.11.4 or later.
 - Most skills come from public skills of other authors. Each skill was reviewed for Preact 11.3.0,
   then kept, adjusted or joined with similar skills. The [review table](#review-of-the-candidates)
   lists each candidate and the decision.
@@ -15,8 +19,8 @@ a folder in `skills/` with a `SKILL.md` file. An agent loads a skill when its ta
 
 ## Contents
 
-- [Skills](#skills) — name, purpose, bases, decision
-- [Use as a submodule](#use-as-a-submodule)
+- [Skills](#skills) — general skills (SPA), then SSR skills (opt-in)
+- [Use as a submodule](#use-as-a-submodule) — link `skills/*`; add `ssr/*` on purpose
 - [Review of the candidates](#review-of-the-candidates) — every researched skill, with the reason
 - [Open items](#open-items) — license and scope questions for the developer
 - [Related sources](#related-sources) — not copied here
@@ -24,9 +28,12 @@ a folder in `skills/` with a `SKILL.md` file. An agent loads a skill when its ta
 
 ## Skills
 
-Decision: **keep** = copied with no content change; **adjust** = copied and changed for
-Preact 11; **join** = made from more than one base. The bases are in the `SOURCES.md` of each
-skill.
+Decision: **adjust** = copied and changed for Preact 11; **join** = made from more than one
+base. The bases are in the `SOURCES.md` of each skill.
+
+### General skills (SPA)
+
+These skills are in `skills/`.
 
 | Skill | Purpose | Bases | Decision |
 | --- | --- | --- | --- |
@@ -41,15 +48,23 @@ skill.
 | `preact-hooks-debugging` | Hook errors, two copies of Preact, effect cleanup timing. | JoviDeCroock/skills | adjust |
 | `preact-debug-warnings` | Enable `preact/debug` and read its warnings and component stacks. | JoviDeCroock/skills | adjust |
 | `preact-options-hooks` | Plugins and devtools with the `options` hooks and the internal VNode fields. | JoviDeCroock/skills | adjust |
-| `preact-ssr-hydration` | Server rendering, streaming, prerendering and hydration mismatches. | JoviDeCroock/skills (2), vercel-labs/agent-skills | join |
 | `preact-signals-core` | `@preact/signals-core`: `signal`, `computed`, `effect`, `batch`, `untracked`. | JoviDeCroock/skills | adjust |
 | `preact-signals-preact-integration` | Signals in Preact components: hooks, `Show`, `For`, `useLiveSignal`, `useSignalRef`. | JoviDeCroock/skills | adjust |
 | `preact-signals-models` | Models with `createModel` and `useModel`. | JoviDeCroock/skills | adjust |
 | `preact-signals-testing` | Tests for code that uses signals. | JoviDeCroock/skills | adjust |
 | `preact-signals-eslint-plugin` | The rules of `@preact/eslint-plugin-signals`. | JoviDeCroock/skills | adjust |
 | `preact-signals-debugging` | Signals bugs: stale values, missing updates, loops, the debug event stream. | JoviDeCroock/skills, preactjs/signals | join |
-| `preact-signals-react-integration` | `@preact/signals-react` in React 18 or 19 (to confirm). | JoviDeCroock/skills | keep |
-| `web-performance-patterns` | Profile and optimize JavaScript, CSS and DOM hot paths (to confirm). | JoviDeCroock/skills | keep |
+| `preact-signals-react-integration` | `@preact/signals-react` in React 18 or 19 (to confirm). | JoviDeCroock/skills | adjust |
+| `web-performance-patterns` | Profile and optimize JavaScript, CSS and DOM hot paths (to confirm). | JoviDeCroock/skills | adjust |
+
+### SSR skills (opt-in)
+
+These skills are in `ssr/`. Use them with intention, not by default. They need
+`preact-render-to-string` 6.8.2 or later (Preact 11.1.0 or later).
+
+| Skill | Purpose | Bases | Decision |
+| --- | --- | --- | --- |
+| `preact-ssr-hydration` | Server rendering, streaming, prerendering and hydration mismatches. | JoviDeCroock/skills (2), vercel-labs/agent-skills | join |
 
 ## Use as a submodule
 
@@ -63,8 +78,9 @@ Repository: `git@github.com:DarkEye123/preact-agent-skills.git` (private).
 
    After a clone of the consumer repository, run `git submodule update --init`.
 
-2. Make the skills visible to the agent. `skills/` holds real folders, so you can copy or link
-   them.
+2. Make the general skills visible to the agent. `skills/` holds real folders, so you can copy or
+   link them. This step links only `skills/*`. The SSR skills of `ssr/` stay unlinked, so that an
+   agent does not load them by default.
    - Copy, when the consumer has its own skills in `.claude/skills/`:
 
      ```bash
@@ -86,7 +102,23 @@ Repository: `git@github.com:DarkEye123/preact-agent-skills.git` (private).
      (https://code.claude.com/docs/en/skills). Prefer links to each skill folder to one link for
      the whole `.claude/skills` folder.
 
-3. Make sure that the agent lists the skills, for example with
+3. Add the SSR skills only with intention: when the project renders HTML on a server or at build
+   time. Use the same copy or link step with `ssr/*`, for example:
+
+   ```bash
+   (
+     cd .claude/skills
+     for s in ../../utilities/preact-agent-skills/ssr/*/; do
+       ln -s "${s%/}" "$(basename "$s")"
+     done
+   )
+   ```
+
+   The SSR skills have relative links to the general skills (`../../skills/<skill>/`). They resolve
+   in a link setup, and in a copy setup that has both sets in `.claude/skills/`. Remove the links
+   of `ssr/*` again when the project has no SSR.
+
+4. Make sure that the agent lists the skills, for example with
    `claude -p "List the names of the skills that you can use."`.
 
 ## Review of the candidates
@@ -95,8 +127,8 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 
 | Candidate | Source | Decision | Reason |
 | --- | --- | --- | --- |
-| `preact-signals-react-integration` | JoviDeCroock/skills | keep, to confirm | It is about `@preact/signals-react` in React apps, not about Preact. Decide: keep or drop. |
-| `web-performance-patterns` | JoviDeCroock/skills | keep, to confirm | Good general web performance rules, but not about Preact. Decide: keep or drop. |
+| `preact-signals-react-integration` | JoviDeCroock/skills | adjust, to confirm | It is about `@preact/signals-react` in React apps, not about Preact. Decide: keep or drop. |
+| `web-performance-patterns` | JoviDeCroock/skills | adjust, to confirm | Good general web performance rules, but not about Preact. Decide: keep or drop. |
 | `npm-trusted-publishing` | JoviDeCroock/skills | drop, to confirm | Release engineering for npm packages, not Preact. It can help a library author. Decide: keep or drop. |
 | `preact-stinger` | legioncodeinc/vibe-coding-tools | drop, to confirm | AGPL-3.0-or-later, Preact 10 and 11-beta anchors, a persona, Astro and Fresh parts. Its shadow DOM widget guide can help `shadow-widget-patterns`. Decide: keep or drop. |
 | `preact-typescript-jsx` | JoviDeCroock/skills | adjust | Preact 11 types: attribute types from `preact`, refs as props, `useRef` initial value, TS 5.1. |
@@ -107,8 +139,8 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 | `preact-debug-warnings` | JoviDeCroock/skills | adjust | `import.meta.env.DEV` setup, the 11.x warnings and component stacks. |
 | `preact-options-hooks` | JoviDeCroock/skills | adjust | Wrong mangled field names, Preact 11 internals. |
 | `preact-forms-events` | JoviDeCroock/skills | adjust | Correct for Preact 11; only the doc links and the description changed. |
-| `preact-ssr-prerendering` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`: the same render and hydrate contract. |
-| `preact-hydration-mismatches` | JoviDeCroock/skills | join | Joined into `preact-ssr-hydration`; the Preact 10 boundary rule is now legacy. |
+| `preact-ssr-prerendering` | JoviDeCroock/skills | join | Joined into `ssr/preact-ssr-hydration`: the same render and hydrate contract. |
+| `preact-hydration-mismatches` | JoviDeCroock/skills | join | Joined into `ssr/preact-ssr-hydration`; the Preact 10 boundary rule is now legacy. |
 | `preact-signals-core` | JoviDeCroock/skills | adjust | Correct for `@preact/signals-core` 1.14.5; the description no longer names models. |
 | `preact-signals-preact-integration` | JoviDeCroock/skills | adjust | Fixed an example, the 2.11.4 minimum, `For` keys. |
 | `preact-signals-models-utils` | JoviDeCroock/skills | adjust | Now `preact-signals-models`; fixed the unbound `this` bug; the utilities are in the integration skill. |
@@ -118,7 +150,7 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 | `review` | JoviDeCroock/skills | drop | A generic review checklist, not about Preact. |
 | `signals-debugging` | preactjs/signals | join | Joined into `preact-signals-debugging` as a reference file. |
 | `composition-patterns` | vercel-labs/agent-skills | adjust | Now `preact-composition-patterns`: React 19 and React Native to Preact 11 core. |
-| `react-best-practices` | vercel-labs/agent-skills | adjust (subset) | Now `preact-render-performance`: 28 of 70 rules apply to Preact; one rule went to `preact-ssr-hydration`. |
+| `react-best-practices` | vercel-labs/agent-skills | adjust (subset) | Now `preact-render-performance`: 28 of 70 rules apply to Preact; one rule went to `ssr/preact-ssr-hydration`. |
 | `react-view-transitions` | vercel-labs/agent-skills | drop | It teaches the React `<ViewTransition>` component, which Preact does not have. |
 | `react-native-skills` | vercel-labs/agent-skills | drop | React Native only. |
 | `deploy-to-vercel` | vercel-labs/agent-skills | drop | Vercel platform, not Preact. |

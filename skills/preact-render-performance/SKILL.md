@@ -4,9 +4,8 @@ description:
   Render and bundle performance rules for Preact 11 components with hooks. Use
   when you write, review or refactor Preact components for fewer rerenders,
   cheaper renders, effect dependencies, memo, lazy loading, preloading or
-  bundle size. Not for signals-based state (see preact-signals-preact-integration),
-  SSR and hydration (see preact-ssr-hydration) or general web performance (see
-  web-performance-patterns).
+  bundle size. Not for signals-based state (see preact-signals-preact-integration)
+  or general web performance (see web-performance-patterns).
 license: MIT
 metadata:
   author: vercel (subset, adjusted for Preact 11)
@@ -110,8 +109,8 @@ or another skill has them:
 - `useTransition`, `startTransition` and `useDeferredValue`: `preact/compat` has
   them only as stubs, because Preact does not support concurrent rendering. They
   do not defer work.
-- `<Activity>`, React DOM resource hints, `next/script`, Next.js server rules and
-  `suppressHydrationWarning`: Preact does not have them.
+- `<Activity>`, React DOM resource hints, `next/script` and Next.js server rules:
+  Preact does not have them.
 - SWR deduplication, JavaScript micro-optimizations and async waterfalls: they do
   not depend on Preact. `web-performance-patterns` covers general JavaScript work.
-- The hydration flicker rule: it is in `preact-ssr-hydration`.
+- The SSR rules: see `ssr/preact-ssr-hydration` (opt-in).

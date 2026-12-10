@@ -33,8 +33,7 @@ The preset does these things for you:
 - It aliases `react` and `react-dom` to `preact/compat` (option `reactAliasesEnabled`, default
   `true`). You do not need the aliases of [preact-compat-aliasing](../preact-compat-aliasing/SKILL.md).
 - It imports `preact/debug` in your entry file during development.
-- It adds Prefresh HMR (option `prefreshEnabled`) and can prerender the app on build (option
-  `prerender`, used with `preact-iso`).
+- It adds Prefresh HMR (option `prefreshEnabled`).
 
 Preact 11 ships only ES modules (`.mjs`). There is no CommonJS, UMD or `.module.js` bundle. Do not
 import `preact/dist/preact.js` or `preact/dist/preact.min.js`.
@@ -56,8 +55,9 @@ The TypeScript JSX settings are in the [preact-typescript-jsx](../preact-typescr
 
 ## Ecosystem Versions
 
-Preact 11.1.0 or later needs minimum versions of `@preact/signals` and `preact-render-to-string`.
-npm does not warn about all of them. The rules are in the
+Preact 11.1.0 or later needs a minimum version of `@preact/signals`. The rule is in the
 [preact-11-upgrade](../preact-11-upgrade/SKILL.md) skill ("Versions and packages").
+
+For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 Doc anchors: [Getting Started](https://preactjs.com/guide/v11/getting-started.md) ("Create a Vite-Powered Preact App", "Aliasing in Webpack"), [Debugging](https://preactjs.com/guide/v11/debugging.md), [Upgrading from Preact 10.x](https://preactjs.com/guide/v11/upgrade-guide.md) ("Preact is distributed as ESM", "Ecosystem compatibility").

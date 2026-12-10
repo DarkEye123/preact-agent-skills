@@ -26,9 +26,18 @@ This skill is own text of this repository. It has no upstream base skill.
   needs `preact-render-to-string` 6.8.2 for SSR, with `hooks.md` as the source. The 6.8.2
   minimum comes from `upgrade-guide.md`, "Ecosystem compatibility", and applies to all SSR with
   Preact 11.1.0 or later. `hooks.md`, "useId", links to that section.
-- This skill owns the version rules and the `useEffect` cleanup timing rule. The topic skills
-  point to it, or keep a short copy when they need the rule to be correct (see their
+- This skill owns the `@preact/signals` version rule and the `useEffect` cleanup timing rule. The
+  topic skills point to it, or keep a short copy when they need the rule to be correct (see their
   `SOURCES.md`).
+- SSR split (2026-12-10): the SSR text moved to `ssr/preact-ssr-hydration` (opt-in), and this
+  skill keeps one pointer line:
+  - the `preact-render-to-string` 6.8.2 minimum, with the note on the npm peer range
+    (`>=6.7.0`), and the `preact-render-to-string` item of the description;
+  - the sentence that `preact-render-to-string` still adds `px` to numbers (the `px` row of
+    "Core or preact/compat" stays);
+  - the `useId` sentence about a matching server render (the 11.3.0 counter rules stay);
+  - the custom element item that `preact-render-to-string` does not serialize object properties;
+  - the name `preact-ssr-hydration` in the paragraph about the topic skills.
 
 ## Obsolete Patterns Replaced
 

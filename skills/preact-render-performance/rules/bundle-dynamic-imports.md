@@ -59,6 +59,6 @@ function App() {
 
 Both `lazy()` functions accept a module with a default export or the component itself. The `Router` of `preact-iso` keeps the current route on screen until the next route has loaded. Outside a `Router`, put the lazy component of `preact/compat` in a `Suspense` boundary.
 
-`next/dynamic` with `ssr: false` has no direct Preact equivalent. For content that must render only in the browser, see the `preact-ssr-hydration` skill.
+`next/dynamic` with `ssr: false` has no direct Preact equivalent. For SSR, see `ssr/preact-ssr-hydration` (opt-in).
 
 References: [preact-iso `lazy()`](https://preactjs.com/guide/v11/preact-iso.md), [`lazy` and `Suspense` in `preact/compat`](https://preactjs.com/guide/v11/api-reference.md)
