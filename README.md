@@ -181,9 +181,10 @@ These items are for the developer to decide. This repository does not decide the
 
 ## Related sources
 
-- `GoogleChrome/modern-web-guidance` (Apache-2.0): modern web platform guidance. Its
-  custom element guides help with widgets in a shadow root. Use the plugin; this repository does
-  not copy it.
+- [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance)
+  (Apache-2.0): a good base for web development. It gives modern web platform guidance, and its
+  custom element guides help with widgets in a shadow root. Install it separately, next to these
+  skills. This repository does not copy it. Its form of skills is the model for this repository.
 
 ## Planned own skills
 
