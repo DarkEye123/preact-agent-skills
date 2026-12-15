@@ -23,6 +23,7 @@ the skill.
 - [Use as a submodule](#use-as-a-submodule) — link `skills/*`; add `ssr/*` on purpose
 - [Review of the candidates](#review-of-the-candidates) — every researched skill, with the reason
 - [Open items](#open-items) — license and scope questions for the developer
+- [License](#license) — MIT for the own text; bases keep their license
 - [Related sources](#related-sources) — not copied here
 - [Planned own skills](#planned-own-skills)
 
@@ -169,8 +170,6 @@ The review was done on 2026-12-09. The "to confirm" items come first: the develo
 
 These items are for the developer to decide. This repository does not decide them.
 
-- License of this repository (to confirm). The repository has no `LICENSE` file for its own text.
-  Decide the license before the repository becomes public.
 - Reuse of the JoviDeCroock/skills text (to confirm). That repository publishes no license. The
   skills credit it in `SOURCES.md`. Decide if this is enough for a public repository, or ask the
   author.
@@ -178,6 +177,12 @@ These items are for the developer to decide. This repository does not decide the
   error boundaries, `Suspense`, `preact-iso` routing and custom elements
   (`preact-custom-element`). `preact-composition-patterns` covers only the design of component
   APIs.
+
+## License
+
+The own text of this repository is under the MIT license (see [`LICENSE`](LICENSE)). The text
+that comes from other authors keeps the license of its base. The `SOURCES.md` of each skill names
+it, and the skill folder has a copy of the license file when the base publishes one.
 
 ## Related sources
 
