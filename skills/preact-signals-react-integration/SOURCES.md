@@ -1,6 +1,6 @@
 # Sources: preact-signals-react-integration
 
-This skill keeps one base skill. The only change is the SSR split (see "Changes"). Its scope is React, not Preact: the review table in the root `README.md` marks it "to confirm".
+This skill keeps one base skill. The only change is the SSR split (see "Changes"). Its scope is `@preact/signals-react` in React apps, not Preact.
 
 ## Bases
 

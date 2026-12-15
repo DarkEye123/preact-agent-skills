@@ -1,6 +1,6 @@
 # Sources: web-performance-patterns
 
-This skill keeps one base skill. The only change is the SSR split (see "Changes"). It is not about Preact: the review table in the root `README.md` marks it "to confirm".
+This skill keeps one base skill. The only change is the SSR split (see "Changes"). It is general web performance guidance, not specific to Preact.
 
 ## Bases
 
