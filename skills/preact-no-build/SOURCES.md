@@ -27,7 +27,7 @@ This skill joins three bases into one skill about Preact with no build step.
 - The description limits the rerender symptom to a page with no bundler.
 - Added: what `?external=preact` does, a pointer to the version rules of `preact-11-upgrade`, the React mappings with `preact/compat`, the ESM-only rule and one row in the failure table.
 - `references/htm.md`: the headings are one level higher, so that the file starts with `#`. Added the section "Closing Tags" (`<//>`). The text is otherwise a copy.
-- Not used from `developing-preact`: the rest of the skill. See the review table in the root `README.md`.
+- Not used from `developing-preact`: the rest of the skill. It is a claude.ai artifact workflow, with vendor scripts, Tailwind, WebGL and a Preact 10 guide.
 - Not copied: `agents/openai.yaml` (the OpenAI manifest of the base). Its default prompt names the old skill name.
 
 ## Obsolete Patterns Replaced
